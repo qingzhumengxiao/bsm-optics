@@ -1,0 +1,224 @@
+\documentclass[aps,pra,reprint,nofootinbib,amsmath,amssymb]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor,booktabs}
+\usepackage[colorlinks,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Heralding photonic qutrit GHZ states by local feed-forward on a ring},pdfauthor={YuYangSun}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\vac}{\ket{\mathrm{vac}}}
+\newcommand{\pr}{P_{\mathrm{ring}}}
+\newcommand{\ii}{\mathrm i}
+\begin{document}
+\title{Heralding photonic qutrit GHZ states by local feed-forward on a ring}
+\author{YuYangSun}
+\noaffiliation
+\date{December 27, 2026}
+\begin{abstract}
+In this working paper we study a heralded source of $n$ photonic qutrits from $3n$ synchronized single photons. Two photons per site are removed from a ring of three-mode Fourier interferometers. The first occupied detector mode controls an interferometer acting on the remaining herald modes at that station. A phase correction and a monitored local filter then produce the Greenberger--Horne--Zeilinger state with probability $3(8/81)^n$. We prove optimality for the specified ring, fixed target rails and diagonal output corrections. Independent local stations require at least $4n$ candidate first-detection modes at saturation, and four per site suffice. Fixed local interferometers cannot saturate this bound. For four qutrits the ideal success probability is $4096/14348907$. This probability presupposes the single-photon inputs and excludes loss. No measurement of the four delivered photons is needed.
+\end{abstract}
+\maketitle
+
+\section{Motivation}
+A photonic resource that will enter another interferometer must survive its preparation test. A fourfold coincidence on the desired photons can characterize a state such as the four-qutrit state of Bao \textit{et al.}~\cite{Bao}. It consumes the photons. Here the test acts on separate modes. We ask how much information can be recovered by changing the local measurement basis while the removed photons are being counted.
+
+Chin, Ryu, and Kim~\cite{Chin} gave a heralded linear-optical scheme for $n$ parties of dimension $d$ using $dn$ single photons. Their Eq.~(6) gives $3(2/9)^{2n}$ at $d=3$. We use a cyclic routing and three-photon interference motivated by that work. We specify a retention probability, design a sequential measurement of the tapped light, and derive an upper bound for this family. The rate improvement over that formula is $2^n$. It requires feed-forward, optical storage during the measurement and additional vacuum tests. The comparison fixes the number of input photons. It does not equate circuit complexity.
+
+\section{The source and its branches}
+\subsection{Routing and assumptions}
+Let $n\ge2$, with all station indices taken modulo $n$. Each site receives three indistinguishable single photons, one in each input of
+\begin{equation}
+ F_3=\frac1{\sqrt3}\begin{pmatrix}
+ 1&1&1\\1&\omega&\omega^2\\1&\omega^2&\omega
+ \end{pmatrix},\qquad \omega=e^{2\pi\ii/3}.
+\end{equation}
+Lowercase and uppercase mode letters in polynomials denote creation operators. The vacuum is implicit. The product of the three transformed creation operators is
+\begin{equation}
+ \frac{a_i^3+b_i^3+c_i^3-3a_i b_i c_i}{3\sqrt3}.
+ \label{input}
+\end{equation}
+The three occupied modes have the following routing, with $r$ a power fraction.
+\begin{align}
+ a_i&\mapsto\sqrt r\, A_i+\sqrt{1-r}\,u_i,\nonumber\\
+ b_i&\mapsto B_i,\nonumber\\
+ c_i&\mapsto\sqrt r\, C_i+\sqrt{1-r}\,v_{i+1}.
+ \label{tap}
+\end{align}
+Station $i$ analyzes $u_i,v_i$ and local vacuum inputs. The retained modes $(A_i,B_i,C_i)$ encode a single qutrit. For $P=A,B,C$, let $\ket P=\prod_i P_i\vac$. The target is
+\begin{equation}
+ \ket{G_n}=(\ket A+\ket B+\ket C)/\sqrt3 .
+\end{equation}
+
+We assume ideal lossless optics, vacuum in all unused inputs and complete photon-number-resolving detection. The taps are set before the herald measurements. An accepted filter on the retained light multiplies each creation operator by a complex number of modulus at most one. Such a diagonal contraction is implemented by a phase and a beam splitter with a vacuum input, accepting only a vacuum reading in the reflected mode. This keeps the target rails fixed. No photons are added.
+
+\subsection{Why two counts per station suffice to isolate the branches}
+The $\ket A$ amplitude requires the $a_i^3$ term at every source, since $b_i$ is never tapped. Each must send exactly two photons into $u_i$. Thus every useful record requires two detected photons per station. Conversely, suppose all station totals are two. An $a_i^3$ term sends nothing to the next station. The next source must supply both of its own counts, which requires $a_{i+1}^3$. Iterating around the ring gives all $a^3$. A $c_i^3$ term similarly forces all $c^3$ in reverse order. Otherwise only $b^3$ and $abc$ remain. To reach $2n$ counts, every site must contribute two, so all must use $abc$ and retain $B$. Thus there are precisely three possible retained monomials before any record-specific cancellation.
+
+The probability mass of the first branch alone at one site is
+\begin{equation}
+ p_A(r)=\frac{3!}{27}\binom31 r(1-r)^2
+ =\frac23 r(1-r)^2.
+ \label{pa}
+\end{equation}
+This includes the bosonic normalization of $a^3\vac$. The three branches are orthogonal. A successful state has equal branch probabilities. Its total probability can therefore be no larger than three times the available $\ket A$ mass. Even allowing individual retention fractions $r_{A,i},r_{C,i}$, this gives
+\begin{align}
+ P&\le 3\min\left\{\prod_i p_A(r_{A,i}),\prod_i p_A(r_{C,i})\right\}
+ \nonumber\\
+ &\le 3(8/81)^n=\pr.
+ \label{ceiling}
+\end{align}
+Both products must be maximal at equality, forcing every retention fraction to be $1/3$. Equality also requires every positive-probability $\ket A$ record to contribute its full mass after filtering, and likewise for $\ket C$. We now reach this limit.
+
+\section{A four-output herald station}
+\subsection{First detection and conditional interferometers}
+Set $r=1/3$. At each station define $q=\ii\sqrt2$, $\zeta=(-1+2q)/3$ and use
+\begin{equation}
+ U=\tfrac12\begin{pmatrix}
+ 1&1&1&1\\
+ 1&\zeta&-1&-\zeta\\
+ 1&-1&1&-1\\
+ 1&-\zeta&-1&\zeta
+ \end{pmatrix}.
+ \label{U}
+\end{equation}
+The first two columns take $u,v$. Two further inputs are vacuum. Measure the outputs in order, delaying the unmeasured modes. Let $j$ be the first occupied output. If it contains two photons, check that all remaining modes are empty. If it contains one, apply $S_j$ to the unmeasured outputs and require exactly one further photon in total. Any other total is rejected.
+
+For $j=1,2$ the following matrices act in the original order of the remaining modes. Diagonal matrices normalize the rows.
+\begin{align}
+ S_1&=D_1\begin{pmatrix}
+ 4&2-q&q\\
+ 0&2+q&4-q\\
+ -1-q&2+q/2&-1+q/2
+ \end{pmatrix},\nonumber\\
+ D_1&=\operatorname{diag}(1/\sqrt{24},1/\sqrt{24},1/3),
+ \label{S1}\\
+ S_2&=\operatorname{diag}(1/\sqrt{24},1/\sqrt8)
+ \begin{pmatrix}4+q&2-q\\-q&2+q\end{pmatrix}.
+ \label{S2}
+\end{align}
+For $j=3$ the remaining mode is read directly. A single photon first detected at $j=4$ cannot pass. All three displayed matrices are unitary by direct multiplication, using $\bar q=-q$ and $q^2=-2$.
+
+\subsection{How the phases were chosen}
+The ratio of the $v$ coefficient to the $u$ coefficient in the first detected row is $z=z_j$, where $(z_1,z_2,z_3,z_4)=(1,\zeta,-1,-\zeta)$. Write $z'$ for that ratio in the second row used, with $z'=z$ for double occupation. For a fixed record, the three local polynomials $u^2,uv,v^2$ have coefficient ratios
+\begin{equation}
+ 1:\beta:\gamma,\qquad
+ \beta=(z+z')/2,\quad\gamma=zz'.
+ \label{ratios}
+\end{equation}
+For split counts the two assignments add in $uv$ and are identical in $u^2$. For a double count the factorial in both normalized amplitudes cancels. This calculation remains valid with feed-forward because the later unitary acts only on the undetected modes for that particular record.
+
+To preserve $\ket C$ we want both ratios to be phases. To keep enough $\ket B$ amplitude after the taps we want $|\beta|^2\ge1/3$. For a split, choosing $\operatorname{Re}(z'/z)=-1/3$ gives equality. This explains $\zeta$. The design must also preserve the inner product of the two column tails after excluding the first $j$ modes. For $j=1,2,3$ that normalized inner product is
+\begin{align}
+ \frac{\sum_{\ell>j}z_\ell}{4-j}
+ &=z_j\left[\lambda_j\zeta+(1-\lambda_j)\bar\zeta\right],
+ \nonumber\\
+ (\lambda_1,\lambda_2,\lambda_3)&=(1/2,3/4,1).
+\end{align}
+A unitary can therefore put fractions $\lambda_j,1-\lambda_j$ of the remaining first-column weight in two rows with ratios $z_j\zeta,z_j\bar\zeta$. The two pairs of vectors have identical Gram matrices. Equations~(\ref{S1}) and (\ref{S2}) implement exactly this choice. The third row of $S_1$ has zero amplitude on both relevant tails. It is still monitored.
+
+\begin{table}[t]
+\caption{All nonzero two-photon records at one station. Weights refer to the normalized input $\ket{2,0}$ on $u,v$. A double $jj$ places both photons at $j$. The labels $+$ and $-$ denote the first and second conditional output, respectively.}
+\label{patterns}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Record&$z'/z$&$16\Pr(\text{record}\mid 2,0)$&$|\beta|^2$\\ \hline
+$11,22,33,44$ & 1 & 1 each & 1\\
+$1+,1-$ & $\zeta,\bar\zeta$ & $3,3$ & $1/3$\\
+$2+,2-$ & $\zeta,\bar\zeta$ & $3,1$ & $1/3$\\
+$34$ & $\zeta$ & 2 & $1/3$
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Corrections on the retained photons}
+By Eqs.~(\ref{input}) and (\ref{tap}), the ratio of the $abc$ prefactor to that for retaining one $A$ from $a^3$ is $-1/\sqrt r$ per site. The $C$ inputs are shifted cyclically, so the joint amplitude ratios across the ring are
+\begin{equation}
+ 1:\prod_i(-\sqrt3\,\beta_i):\prod_i\gamma_i .
+\end{equation}
+The following local updates on delayed rails remove both the phase and the amplitude mismatch:
+\begin{align}
+ A_i&\mapsto A_i,\quad C_i\mapsto\bar\gamma_i C_i,\nonumber\\
+ B_i&\mapsto-\frac{1}{\sqrt3\,\beta_i} B_i.
+ \label{filter}
+\end{align}
+For split counts the last factor is a phase. For a double, transmit power $1/3$ and require vacuum at the monitor. All $9^n$ records in Table~\ref{patterns} are useful. They still require these zero-count tests. The $\ket A$ amplitudes pass without attenuation, proving attainment of Eq.~(\ref{ceiling}).
+
+For four sites, a record with $d$ doubles has prefilter intensities $1:3^d:1$. The filter passes with conditional probability $3/(2+3^d)$. Under the $\ket A$ reference distribution, $d$ is binomial with parameters $4,1/4$. Thus the probability for the four two-photon totals before filtering is $(8/81)^4[2+(3/2)^4]$. Of these events $48/113$ survive the filters.
+
+\section{Why local feedback helps}
+Here the stations use independent measurements on their two tapped rails with arbitrary vacuum extensions. Each station may adapt to its own counts. The final diagonal corrections may use the full record. Assume a finite sequence of passive transformations and complete destructive number measurements. We count orthogonal modes along the branch in which all earlier detections were empty. This resource counts time bins separately even if one detector is reused.
+
+\subsection{A lower bound at saturation}
+At saturation the joint record distributions of the all-$A$ and all-$C$ branches must coincide, by Eq.~(\ref{ceiling}). Their local marginals must coincide as well. Denote the two local reference distributions by $p_{20},p_{02}$ for $\ket{2,0},\ket{0,2}$, and the distribution for $\ket{1,1}$ by $p_{11}$. On the support of $p_{20}$ put
+\begin{equation}
+ X=\frac{p_{11}}{2p_{20}}=|\beta|^2,\qquad
+ \mathbb E_{20} X\le\tfrac12 .
+\end{equation}
+The factor two converts the normalized two-photon input into the polynomial convention in Eq.~(\ref{ratios}). For every joint record with positive $A$ weight, the $B$ branch must be at least as strong, hence $3^n\prod_i X_i\ge1$. Independence implies $\prod_i m_i\ge3^{-n}$ for the local minima $m_i$.
+
+At one station let $p_j$ be the probability that a single photon entering in $u$ is found in the $j$th output along the successive vacuum branch. Then $\sum p_j=1$. With two such photons the probability that both first appear at that output is $p_j^2$, by the passive transformation of the squared creation operator under all previous vacuum projections. Equality with the $v$ distribution implies the same single-photon weights for $v$. Therefore $X=1$ on these doubles. For $d_i$ candidate modes their total mass is $s_i=\sum_j p_j^2\ge1/d_i$. We obtain
+\begin{equation}
+ m_i\le\frac{1/2-s_i}{1-s_i}\le
+ f(d_i),\qquad f(d)=\frac{d-2}{2(d-1)}.
+\end{equation}
+The case $s_i=1$ contradicts the mean bound. Each $d_i$ exceeds two. Since $\log f$ is increasing and strictly concave there,
+\begin{equation}
+ 1/3\le\Big(\prod_i m_i\Big)^{1/n}
+ \le f\left(\frac{\sum_i d_i}{n}\right).
+\end{equation}
+It follows that $\sum_i d_i\ge4n$. Our analyzer meets the bound with uniform weights and $X=1/3$ for every split. The count excludes the separate filter monitors.
+
+\subsection{Fixed local analyzers}
+Suppose each station uses a fixed passive interferometer before its measurements, while still permitting record-dependent diagonal filters on the retained rails. At saturation the two relevant columns have equal modulus on each row by equality of double counts. Their ratio $Z$ is a random phase with probabilities given by the first column's intensities. Orthogonality gives $\mathbb E Z=0$. Under $p_{20}$, the two output labels are independent draws up to ordering, so $X=|Z+Z'|^2/4$. Consequently
+\begin{align}
+ \mathbb E X&=1/2,\nonumber\\
+ \mathbb E X^2&=(3+|\mathbb E Z^2|^2)/8\ge3/8.
+\end{align}
+Thus $\mathbb E[(1-X)(X-1/4)]\le0$. Some positive-weight record must have $X\le1/4$, since otherwise the integrand would be nonnegative and strictly positive away from $X=1$, contradicting the mean. This holds at every site. The resulting product violates $\prod_i m_i\ge3^{-n}$. Hence fixed independent local interferometers cannot attain the ring ceiling. This argument does not quantify a uniform gap for an unbounded number of vacuum outputs.
+
+\section{Four qutrits for a Bell analyzer}
+\begin{table}[t]
+\caption{Preparation probabilities for four qutrits. All rows start from twelve perfect single photons. Rates include any required filter tests.}
+\label{bench}
+\begin{ruledtabular}
+\begin{tabular}{lr}
+Measurement and control & $10^5 P$\\\hline
+Chin \textit{et al.}~\cite{Chin}, Eq.~(6) & 1.78411\\
+Two fixed outputs, Appendix~\ref{app:two}&3.67795\\
+Three fixed outputs, Appendix~\ref{app:three}&3.71862\\
+Three outputs, phase correction&11.15585\\
+Three outputs, phase and filtering&24.91637\\
+Four outputs, local feed-forward and filtering&28.54573
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+In a dual-rail Bell-state measurement one can assign the surviving photons to the following physical ports, with columns labeling sites:
+\begin{equation}
+\begin{array}{c|rrrr}
+ &0&1&2&3\\\hline
+ A&10&12&14&16\\
+ B&5&7&6&8\\
+ C&9&11&13&15
+\end{array}
+\end{equation}
+Ports $1,2$ and $3,4$ carry the signal qubits. Two eight-mode Walsh transforms, one on each port parity, implement the six-photon measurement of Ref.~\cite{Fan} up to address relabeling. With equally likely inputs its conditional success is $5/6$. The success probability for preparation and discrimination together, given both signals and all twelve single photons, is
+\begin{equation}
+ \frac56\,\pr\big|_{n=4}
+ =\frac{10240}{43046721}\simeq2.379\times10^{-4}.
+\end{equation}
+The feed-forward acts at the source. The subsequent analyzer remains static.
+
+The rate in Table~\ref{bench} does not include source synchronization, storage loss, imperfect interference, dark counts or detector inefficiency. In particular, a missed photon can convert a failed monitor test into an apparent success. True advance heralding requires storage of the retained light until corrections and all checks are complete. The bound concerns this ring with fixed rails and diagonal contractions. Collective measurements, more general transformations on the retained photons and different source architectures require separate analyses.
+
+\begin{acknowledgments}
+OpenAI Codex assisted with circuit design, derivations, manuscript preparation, and verification code.
+\end{acknowledgments}
+\appendix
+\input{appendix.tex}
+\section{Reproduction}
+The accompanying \texttt{verify.py} works with rational pairs in $\mathbb{Q}(\sqrt{-2})$ before row normalization. It checks the matrices, local amplitudes, ring support and joint reference mass through four sites. The scripts \texttt{twoport.py} and \texttt{tritter.py} cover the comparisons in Appendices~\ref{app:two} and \ref{app:three}. The latter expands twelve individual photon inputs before testing the station totals. All scripts use the Python standard library.
+\begin{thebibliography}{9}
+\bibitem{Bao} J. Bao \textit{et al.}, \href{https://doi.org/10.1038/s41566-023-01187-z}{Nat. Photonics \textbf{17}, 573 (2023)}.
+\bibitem{Chin} S. Chin, J. Ryu, and Y.-S. Kim, \href{https://doi.org/10.1103/PhysRevLett.133.253601}{Phys. Rev. Lett. \textbf{133}, 253601 (2024)}, \href{https://arxiv.org/abs/2406.10830v2}{arXiv:2406.10830v2}.
+\bibitem{Fan} J. Fan, Optimal linear-optical Bell measurements at every even photon number, \href{https://doi.org/10.5281/zenodo.25481703}{Zenodo preprint (2026)}.
+\end{thebibliography}
+\end{document}

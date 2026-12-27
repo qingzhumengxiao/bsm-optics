@@ -1,0 +1,182 @@
+\documentclass[aps,pra,reprint,amsmath,amssymb,nofootinbib]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor}
+\usepackage[colorlinks,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Odd ancillary photon numbers in optical Bell measurements: a one-photon certificate and open bounds},pdfauthor={YuYangSun}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\ps}{P_{\mathrm{succ}}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\vv}{\mathrm{vac}}
+\addtolength{\textheight}{12pt}
+\begin{document}
+\title{Odd ancillary photon numbers in optical Bell measurements:
+a one-photon certificate and open bounds}
+\author{YuYangSun}
+\noaffiliation
+\date{December 27, 2026}
+\begin{abstract}
+Does adding one photon to an optimal even-photon resource increase the probability of unambiguous dual-rail Bell discrimination? This working paper treats arbitrary static passive interferometers with finite vacuum extensions. With one ancillary photon, a rational polynomial certificate bounds the mean success probability by $0.5872188476$ for uniform priors. We obtain the bound by averaging three-row permanents over an isotropic measure. The certificate uses positivity after integration as well as pointwise sums of squares. We also derive a failure-cost inequality for arbitrary odd budgets and outline separate provisional calculations for larger budgets. The one-photon result leaves a gap above the attainable value $1/2$. We do not settle the full odd-photon conjecture.
+\end{abstract}
+\maketitle
+\section{Question and prior bounds}
+Two dual-rail photons encode one of the four equally likely inputs
+\begin{align}
+ \ket{\Phi^\pm}&=(\ket{00}\pm\ket{11})/\sqrt2,\nonumber\\
+ \ket{\Psi^\pm}&=(\ket{01}\pm\ket{10})/\sqrt2.
+\end{align}
+An independent resource on disjoint modes contains exactly $k$ photons and may have arbitrary internal entanglement. A fixed lossless passive unitary mixes all modes, including any finite number of vacuum inputs. Ideal detection resolves every output occupation. An accepted record may report only one label and must have zero probability on the other three. All rejections count toward the failure probability $Q=1-\ps$. Inputs are assumed ready.
+
+Write $P_k^\star$ for the supremum over these choices. At zero ancillary photons the optimum is $1/2$~\cite{CL}. Grice obtained a sequence of enhanced measurements~\cite{Grice}. For optics preserving the two rail groups, Olivo and Grosshans~\cite{OG} bound the success for odd $k$ by $1-1/(k+1)$. Without this restriction the photon-count bound of Singh~\cite{Singh} and the even construction of Fan~\cite{Fan} imply
+\begin{equation}
+ 1-\frac1{k+1}\le P_k^\star\le1-\frac1{k+2}\qquad(k\ \text{odd}).
+\end{equation}
+The lower bound routes one extra photon to a separate counter. Ruling out exact attainment at the upper endpoint for finite networks does not close the interval. The question concerns a supremum with no fixed mode limit.
+
+\section{One photon and a measure on rows}
+\subsection{Representing every finite optical network}
+It suffices to treat pure ancillary states. A decoder with zero error on a mixed state has zero error on each component with positive weight, by nonnegativity. Averaging a uniform bound over the components preserves it. At $k=1$ a pure ancillary photon occupies one normalized column. The optical matrix restricted to the five input columns is an isometry. Columns $0,1$ and $2,3$ carry the two signals, and column $4$ carries the ancillary photon.
+
+Write each nonzero row as $\sqrt{w_i}\,x_i$, $\|x_i\|=1$. The positive measure $\mu=\sum_i w_i\delta_{x_i}$ on the complex unit sphere satisfies
+\begin{equation}
+ \int x_j\bar x_\ell\,d\mu(x)=\delta_{j\ell},\qquad
+ \int d\mu=5 .
+ \label{iso}
+\end{equation}
+This is an intensity measure. Draw three rows $x,y,z$ with product measure, including repetitions. Define
+\begin{align}
+ F_{ij}&=\sum_{(a,b,c)\in\operatorname{Perm}(i,j,4)}x_a y_b z_c,\nonumber\\
+ A&=F_{02},\quad B=F_{13},\quad C=F_{03},\quad D=F_{12}.
+\end{align}
+Up to the common row weights and output factorials, the Bell amplitudes are $(A\pm B)/\sqrt2$ and $(C\pm D)/\sqrt2$. For example, a $\Psi^+$ declaration needs $A=B=C-D=0$.
+
+Put $S=|A|^2+|B|^2+|C|^2+|D|^2$ where only one Bell amplitude can be nonzero, and $S=0$ elsewhere. We can accept all conclusive records. A record with multiplicities $n_i$ appears $3!/\prod_i n_i!$ times among ordered triples. The occupation normalization is therefore included exactly in
+\begin{equation}
+ 24\ps=\int S\,d\mu^3 .
+ \label{success}
+\end{equation}
+Indeed the squared permanent requires division by $\prod_i n_i!$, and averaging over labels contributes another factor $1/4$.
+
+\subsection{Symmetry and the certificate}
+The accompanying integer file \texttt{complex\_cert.json.gz} and the verifier \texttt{verify.py} specify the finite polynomial data. We describe how to interpret the file so that the bound can be checked without a numerical optimizer.
+
+Let $G$ be the eight column permutations preserving the partition $\{\{0,1\},\{2,3\}\}$, allowing the two parts to exchange. Column 4 is fixed. The subgroup $H$ also preserves $\{\{0,2\},\{1,3\}\}$. For $J=G,H$, write $[f]_J$ for the average over $J$, all permutations of the rows present, and simultaneous complex conjugation. This constructs a polynomial. No invariance of the unknown row measure under column permutations is assumed.
+
+The file scale is $d=750000000$. Six lists of indices specify a monomial in $x,y,z,\bar x,\bar y,\bar z$, respectively. Each row of an integer matrix in a \texttt{psd} block gives coefficients divided by $d$ in that block's monomial list. For types $0,1,2,3$, sum the squared moduli of the resulting polynomials by type to obtain $K_0,R,J_2,I_1$. Within each type-0 block the parity of the number of factors from each column is fixed. Thus $K_0$ is invariant under independent column sign reversals.
+
+For type 6 the same rule defines polynomials $h(x,z)$. Instead of a pointwise square, use
+\begin{align}
+ B_3&=\sum_h h(x,z)\overline{h(y,z)},\\
+ \int B_3\,d\mu^3
+ &=\sum_h\int\left|\int h(x,z)\,d\mu(x)\right|^2d\mu(z)\ge0.
+\end{align}
+This inequality survives every term in the symmetry average. It uses the same measure for the three rows. The integrand need not be real and nonnegative at an individual triple.
+
+The entries of \texttt{mult} have denominator $d^2$. Types 0 and 1 multiply the indicated monomials by $A$ and $C-D$, respectively. Denote their combined sum by $L$. Types 4 and 3 define $U(x,y,z)$ and $V(x,y)$ directly. Their last rows have bidegree $(1,1)$, and the preceding rows have bidegree $(2,2)$. Let $\mathcal T_z$ replace $z_i\bar z_j$ by $\delta_{ij}$, with $\mathcal T_y$ defined similarly. Divide the two \texttt{coeff} values by $d^2$ to get $a,b$.
+
+\subsection{A chain of inequalities}
+Let $N_x=\sum_j |x_j|^2$, with analogous notation for $y,z$. The following residuals have bidegree $(2,2)$ in each row present:
+\begin{align}
+ E_0={}&2[K_0]_G-2[R]_H-[L]_H\nonumber\\
+       &-2[(|C|^2+|D|^2)N_xN_yN_z]_H,\nonumber\\
+ E_3={}&[K_0+B_3-U N_z]_G,\nonumber\\
+ E_2={}&[J_2+\mathcal T_z U-V N_y]_G,\nonumber\\
+ E_1={}&[I_1+\mathcal T_y V-W(x)N_x]_G,\nonumber\\
+ W(x)={}&a\sum_{j=0}^3|x_j|^2+b|x_4|^2.
+ \label{res}
+\end{align}
+The first line uses both cosets of $H$ in $G$. For positive $\Psi$ records, $[L]_H=0$ because $H$ preserves the vanishing constraints. Also $S=|C|^2+|D|^2$ there. Nonnegativity of $R$ gives $S\le[K_0]_G+|E_0|/2$. Flipping column 0 maps the negative $\Psi$ case to this case while preserving $[K_0]_G$. A single monomial absolute-value envelope controls both signs. Swapping columns 2 and 3 gives a second envelope for the $\Phi$ cases. Elsewhere $[K_0]_G\ge0$ suffices.
+
+Let $e_j$ bound the integral of the monomial envelope for residual $E_j$, as calculated below. Both envelopes for $E_0$ cost at most $e_0/2$ each. Integrating the next three identities successively uses Eq.~(\ref{iso}) on the last row of the corresponding unsymmetrized polynomial. Row permutations preserve the product integral. Column permutations commute with contraction by the identity in Eq.~(\ref{iso}). Positivity of the integrated $B_3$ term and of $J_2,I_1$ now gives
+\begin{equation}
+ 24\ps\le\int[K_0]_G\,d\mu^3+e_0
+ \le4a+b+e_0+e_3+e_2+e_1.
+ \label{major}
+\end{equation}
+
+\subsection{Exact residual control}
+For a single row monomial with four factors let $s$ count distinct indices. Its absolute integral is at most $1/s$. To see this, denote squared component moduli by $u,v,w,t$. Each integrates to one. For $s=1$, use $u^2\le u$. For $s=2$, select a pair of different indices. Its modulus product is at most $1/2$ and the remaining pair integrates in absolute value to at most one by Cauchy--Schwarz. For $s=3$, take $u$ repeated and $T=u+v+w\le1$. Then
+\begin{align}
+ u\sqrt{vw}&\le \frac{u(v+w)}{2T},&
+ \int\frac{u^2}{T}\,d\mu&\ge\frac{(\int u\,d\mu)^2}{\int T\,d\mu}
+ =\tfrac13.
+\end{align}
+Use zero when $T=0$. The integral is at most $(1-1/3)/2$. For $s=4$, the arithmetic-geometric mean bound gives $\sqrt{uvwt}\le(u+v+w+t)^2/16\le(u+v+w+t)/16$.
+
+Multiply these bounds over the rows. For each orbit collect the coefficients of the orbit average before taking absolute values, then sum the resulting weighted absolute values to obtain $e_j$. The weights are invariant under the column and sign changes used above. The certificate has 110 matrix blocks and 2192 multipliers. The scaled values are
+\begin{align}
+ d^2a&=1585487872651619584,\nonumber\\
+ d^2b&=1585489540258786816,\nonumber\\
+ d^2e_0&=294705830708117/27,\nonumber\\
+ d^2e_3&=1917334586515015/864,\nonumber\\
+ d^2e_2&=7975150173133/36,\nonumber\\
+ d^2e_1&=55948771456 .
+\end{align}
+Equation~(\ref{major}) then yields
+\begin{equation}
+ \ps\le\frac{6849320638332100959263}{11664000000000000000000}
+ <0.5872188476.
+\end{equation}
+The script tests integer column norms before computing each Gram matrix in signed 64-bit arithmetic. Cauchy--Schwarz bounds the sum of absolute products by the product of the column norms, preventing overflow. All subsequent coefficient sums and residual bounds use arbitrary-precision integers and fractions. The frozen data prove an upper estimate, with no claim of optimality for this polynomial relaxation.
+
+\section{Failure costs for odd budgets}
+We give a separate analytic step that does not depend on the one-photon certificate. Put $N=k+2$, $K=k+1$, $\delta=NQ-1$. For each output $i$ write the sender row projectors as $a_i(I+\boldsymbol r_i\cdot\boldsymbol\sigma)$ and $b_i(I+\boldsymbol s_i\cdot\boldsymbol\sigma)$, with unit Bloch vectors for nonzero rows and $\sum_i a_i=\sum_i b_i=1$. Fix one common Pauli axis and optionally interchange the labels on one sender. Write $c_i,t_i$ for the axial projections. The signs on this axis label product inputs $--,+-,-+,++$ in this order.
+
+Let $E_T$ be the positive effect on the two qubits of record $T$, with diagonal entries $e_0,\ldots,e_3$. Each conclusive effect is proportional to a Bell projector. It has $e_0=e_3$, $e_1=e_2$ and zero single-bit-flip entries. For the failure set $\mathcal F$ define
+\begin{align}
+ F_i&=\sum_{T\in\mathcal F}n_i(T)E_T,\quad
+ d_i=\Tr F_i/4,\quad w_i=(a_i+b_i)/2 .
+\end{align}
+Summing over \emph{all} records gives the first count moment
+\begin{align}
+ \sum_T n_i E_T={}&(\gamma_i+a_i+b_i)I_4\nonumber\\
+ &+a_i\boldsymbol r_i\cdot\boldsymbol\sigma\otimes I
+ +I\otimes b_i\boldsymbol s_i\cdot\boldsymbol\sigma,
+\end{align}
+where $\gamma_i$ is the mean ancillary occupancy. Fixed populations of the three incident subspaces kill cross terms. Since accepted effects have maximally mixed marginals, positivity of each partial trace of $F_i$ gives $d_i\ge\max(a_i,b_i)$, as in Ref.~\cite{Singh}. Hence $\epsilon_i=d_i-w_i\ge0$ and $\sum_i\epsilon_i=\delta$.
+
+Drop $i$ temporarily. Put $L=ac+bt$, $M=ac-bt$, $U=a\sqrt{1-c^2}$ and $V=b\sqrt{1-t^2}$. The failure diagonal is $(D-L,R+M,R-M,D+L)$ with $D+R=2d$. The single-bit-flip entries retain the moduli $U,V$ from the first moment. Nonnegative principal minors give
+\begin{align}
+ U^2&\le\min\{(D-L)(R+M),(D+L)(R-M)\},\nonumber\\
+ V^2&\le\min\{(D-L)(R-M),(D+L)(R+M)\}.
+\end{align}
+Their sum is at most $2DR-2\max(D|M|,R|L|)$. Assign the port to the sign of $L$, breaking ties arbitrarily. Define its misplaced signal weight $s_i=2w_i-|L|$ and $s=\sum_i s_i$. Expanding $(a+b)^2\le2(a^2+b^2)$ gives
+\begin{equation}
+ s_i^2+2s_i|L|\le4DR-4\max(D|M|,R|L|)+M^2 .
+\end{equation}
+If $R\le s_i/2$, then $D\ge R\ge|M|$ and $2s_i|L|\ge4R|L|$. In particular $4\max(D|M|,R|L|)$ dominates $2D|M|+2R|L|$. This gives $s_i^2\le4R(D-|L|)$. For larger $R$ cap it at $s_i/2$. In either case $R'_i=\min(R_i,s_i/2)$ satisfies
+\begin{equation}
+ s_i^2\le4R'_i(s_i+2\epsilon_i-R'_i).
+\end{equation}
+Cauchy--Schwarz and the smaller root of this quadratic after summation give
+\begin{equation}
+ \frac N2\sum_{\mathcal F}(e_1+e_2)=\sum_i R_i
+ \ge \tfrac12(\sqrt{s+\delta}-\sqrt\delta)^2 .
+ \label{cost}
+\end{equation}
+
+Let $n$ count photons in the positive group, $g(n)=\lfloor n/2\rfloor$, and $D_g$ be its expectation on $++$ minus that on $--$. For odd $k$, $v=2g(n)/K$ is in $[0,1]$. Since the two probabilities agree on conclusive outcomes and each input distribution sums to one,
+\begin{align}
+ 4(Q-D_g/K)
+ =\sum_{\mathcal F}[2v e_0+2(1-v)e_3+e_1+e_2].
+\end{align}
+Equation~(\ref{cost}) therefore implies
+\begin{equation}
+ KQ-D_g\ge\frac{K}{4N}(\sqrt{s+\delta}-\sqrt\delta)^2 .
+\end{equation}
+At exact grouping $s=0$ the two signal photons change the group count by two, so $D_g=1$. This recovers the no-gain bound in the grouped case. For unrestricted mixing, $D_g$ also changes. Controlling that change together with the right-hand side is the central difficulty.
+
+\section{Supplementary calculations}
+The separate technical notes in \texttt{odd-notes/} give provisional derivations using additional two-port moments and phase-weighted counts. The first targets $P_k^\star\le1-1/N-1/(27KN)$ for odd $k\ge3$. The second targets $P_k^\star=1-1/K$ for odd $k\ge4095$. Their scalar and interval tests do not verify all of the optical inequalities. These proposals are included for independent review and are not premises of the one-photon result.
+Even if the large-budget argument survives review, the odd budgets from 1 through 4093 still require a resolution without a dimension cutoff. A finite search over fixed networks cannot establish the conjecture.
+
+\begin{acknowledgments}
+OpenAI Codex assisted with derivations, certificate calculations, software, and manuscript preparation.
+\end{acknowledgments}
+\begin{thebibliography}{9}
+\bibitem{CL} J. Calsamiglia and N. L\"utkenhaus, \href{https://arxiv.org/abs/quant-ph/0007058}{Appl. Phys. B \textbf{72}, 67 (2001)}.
+\bibitem{Grice} W. P. Grice, \href{https://doi.org/10.1103/PhysRevA.84.042331}{Phys. Rev. A \textbf{84}, 042331 (2011)}.
+\bibitem{OG} A. Olivo and F. Grosshans, \href{https://doi.org/10.1103/PhysRevA.98.042323}{Phys. Rev. A \textbf{98}, 042323 (2018)}.
+\bibitem{Singh} M. Singh, \href{https://doi.org/10.5281/zenodo.22027980}{Zenodo, v1.1.0 (2026)}, Corollary 6.
+\bibitem{Fan} J. Fan, \href{https://doi.org/10.5281/zenodo.25481703}{Zenodo preprint (2026)}, Theorems 1 and 2.
+\end{thebibliography}
+\end{document}

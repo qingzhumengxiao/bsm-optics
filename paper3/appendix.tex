@@ -1,0 +1,82 @@
+\section{Optimum with fixed two-port analyzers}\label{app:two}
+
+As a comparison, take an arbitrary fixed lossless two-port at each herald station, with no additional optical inputs, filtering or changes of the analyzer during a trial. Allow different retained powers $r_{A,i},r_{C,i}$ for all eight taps. We bound the probability of an equal-modulus three-term state even if record-dependent phase correction is available. The optimum below needs only a fixed phase.
+
+\subsection{The two balance conditions}
+Up to phases and output exchange, write the two input columns as $u=\sqrt p\,x+\sqrt{1-p}\,y$ and $v=\sqrt{1-p}\,x-\sqrt p\,y$ in output creation variables $x,y$, where $1/2\le p<1$. A fully separating station cannot succeed. Set
+\begin{equation}
+ t_i=\sqrt{(1-p_i)/p_i},\qquad
+ w_i=\frac{2p_i-1}{2\sqrt{p_i(1-p_i)}} .
+\end{equation}
+For counts $(2,0),(0,2),(1,1)$ the ratios of coefficients in $uv$ to those in $u^2$ are $t_i,-1/t_i,-w_i$, respectively. The corresponding ratios for $v^2$ are $t_i^2,1/t_i^2,-1$. Fock factorials cancel within a record.
+
+Let $K$ collect the split stations $(1,1)$ and let $\sigma_i=+1,-1$ distinguish $(2,0),(0,2)$ elsewhere. Define
+\begin{align}
+ \rho&=\left(\prod_i r_{A,i}r_{C,i}\right)^{1/8},\\
+ D_X&=\prod_i\sqrt{r_{X,i}}(1-r_{X,i}),\quad X=A,C.
+\end{align}
+Nonzero success requires all eight powers in $(0,1)$. Before the herald analyzers the relative polynomial factors for $A,C$ are $D_A,D_C$. That for $B$ is $\prod_i\sqrt{(1-r_{A,i})(1-r_{C,i})}$. Dividing the $B$ modulus by the geometric mean of the other two and equating the $A,C$ moduli gives
+\begin{align}
+ \prod_{i\in K}w_i&=\rho^2,\qquad
+ \sum_{i\notin K}\sigma_i\log t_i=\tfrac12\log(D_A/D_C).
+ \label{eq:two-balance}
+\end{align}
+
+The probability of a balanced record is three times the geometric mean of its $A,C$ weights. For a bunched record the local geometric mean from the analyzer is $p_i(1-p_i)=1/[4(1+w_i^2)]$, and splitting doubles it. The geometric mean of the eight tapped fractions is at most $1-\rho$ by the arithmetic-geometric mean inequality. Thus
+\begin{align}
+ P&\le B(\rho)\frac{\sum_{\rm balanced}2^{|K|}}
+                         {\prod_i(1+w_i^2)},&
+ B(\rho)&=\frac{3}{256}\,p_A(\rho)^4 .
+ \label{eq:two-cost}
+\end{align}
+
+\subsection{Counting balanced records}
+A family of subsets of $m$ elements in which no member strictly contains another obeys
+$\sum_K\binom{m}{|K|}^{-1}\le1$. Indeed, in a uniformly random ordering at most one member is an initial segment, and the probability for each member is its reciprocal binomial coefficient.
+
+Call a station ordinary if $0<w_i<1$. At $w_i=0$ splitting is forbidden by Eq.~\eqref{eq:two-balance}. At $w_i\ge1$ even the sum of all local weights divided by $1+w_i^2$ is at most 2. Fix the outcomes of all exceptional stations. Among the $m$ ordinary stations at least one must split, since $\rho^2<1$. Their possible split subsets obey the counting inequality because adding a factor strictly lowers the product. For each such subset, the possible sets of positive signs on the remaining ordinary stations also obey it, since each $\log t_i<0$. Dropping ordinary denominators, the fraction in Eq.~\eqref{eq:two-cost} is bounded by
+\begin{equation}
+ 2^{4-m}\max_{1\le j\le m}
+ \binom mj 2^j\binom{m-j}{\lfloor(m-j)/2\rfloor}.
+\end{equation}
+For $m=1,2,3$ this is at most 24.
+
+When $m=4$ a split subset of size $1,2,3,4$ carries at most $6,8,8,16$ units of weight, respectively. A four-element subset excludes every other subset. One singleton leaves at most three additional subsets on the remaining three elements. Two or more singletons leave at most one nonsingleton. With no singletons, one triple allows at most three pairs, two triples allow at most one pair and three or more triples exclude every pair. These cases give at most 32 units. Hence the only way to exceed $32 B(1/3)$ is to have at least five distinct pairs of split stations.
+
+Five equal pairwise products among four positive numbers force all four numbers equal. Indeed, even after deleting one edge from the complete graph, two vertices remain adjacent to all others. Comparing products at these vertices gives $w_i=\rho$ for every $i$. All six pairs then contribute at most $6\times8$ units with the denominator restored, giving
+\begin{equation}
+ P\le \frac{48 B(\rho)}{(1+\rho^2)^4}.
+ \label{eq:two-opt}
+\end{equation}
+This expression exceeds $32 B(1/3)$ already at $\rho=7/24$. Thus its maximum bounds both cases. Differentiation gives the unique maximizer $r$ in $(0,1)$ from
+\begin{equation}
+ 1-3r-r^2-r^3=0,\qquad r\simeq0.29559774 .
+\end{equation}
+Choose all retained powers equal to $r$ and all $p_i=(1+r/\sqrt{1+r^2})/2$. The 12 records with two stations split and the others bunched on opposite sides attain Eq.~\eqref{eq:two-opt}. Their relative coefficients are $(1,-1,1)$, so a fixed sign correction on $B_0$ gives $P\simeq3.67795\times10^{-5}$.
+
+\section{Fixed and filtered tritter comparisons}\label{app:three}
+
+Use the common retained power $r$ and the first two columns of $F_3$ at every herald station, with vacuum in the third input. This comparison uses the three-photon interference underlying Ref.~\cite{Chin}. For two detected ports $j,l\in\{0,1,2\}$, possibly equal, the ratio of the $uv$ coefficient to the $u^2$ coefficient is
+\begin{equation}
+ \frac{\omega^j+\omega^l}{2}
+ =\omega^{-(j+l)}
+ \begin{cases}1 & j=l,\\ -1/2 & j\ne l.\end{cases}
+\end{equation}
+The $v^2$ ratio is $\omega^{j+l}$. Let $k$ count split stations and $S=\sum_i(j_i+l_i)\bmod 3$. The three retained amplitudes have relative coefficients
+\begin{equation}
+ \big(1,\;(-1)^k 2^{-k} r^{-2}\omega^{-S},\;\omega^S\big).
+\end{equation}
+Under the $A$ reference distribution each station splits with probability $2/3$. The phase index is uniform modulo three in either case. With $r=1/\sqrt8$, accepting $k=3$, $S=0$ and reversing the sign of $B_0$ gives
+\begin{equation}
+ P_{\rm fixed}=3p_A(r)^4\frac{32}{243}
+ \simeq3.71862\times10^{-5}.
+\end{equation}
+Phase feed-forward accepts all three values of $S$ for this $k$, tripling the probability.
+
+After phase correction, monitored diagonal attenuation can equalize each record at the smallest component modulus. With $u_*=2^{-k}r^{-2}$, transmit $B_0$ with amplitude $1/u_*$ when $u_*\ge1$, or transmit both $A_0,C_0$ with amplitude $u_*$ otherwise. All reflected monitor ports must be empty. The resulting probability is
+\begin{align}
+ P_{\rm filt}(r)&=3p_A(r)^4
+ \sum_{k=0}^4\frac{\binom4k2^k}{81}
+ \min\left(1,\frac{4^{-k}}{r^4}\right).
+\end{align}
+The function increases for $0<r<1/4$ and is nonincreasing for $r>1/3$. Between these points only $k=4$ requires attenuation of $A,C$, and the objective is proportional to $(1-r)^8(65r^4+1/16)$. Its derivative has the sign of $520r^3(1-3r)-1$, strictly decreasing through zero in this interval. Thus $r\simeq0.31228474$ maximizes this tritter scheme with $P_{\rm filt}\simeq2.49164\times10^{-4}$.

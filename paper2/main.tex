@@ -1,0 +1,346 @@
+\documentclass[aps,pra,reprint,amsmath,amssymb,nofootinbib,groupedaddress]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\gates}{C}
+\newcommand{\eqsign}{\overset{\pm}{\sim}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\Nmin}{\ceil{\log_2 N}}
+\newcommand{\supp}{\operatorname{supp}}
+\hypersetup{pdftitle={Mode and circuit costs of optimal linear-optical Bell measurements},pdfauthor={YuYangSun}}
+\begin{document}
+\title{Mode and circuit costs of optimal linear-optical Bell measurements}
+\author{YuYangSun}
+\noaffiliation
+
+\begin{abstract}
+We ask how small a static linear-optical analyzer can be when it identifies four equally likely dual-rail Bell states without error at success probability $1-1/N$, where $N$ includes two signal photons. We allow vacuum extensions, arbitrary passive mixing, and ideal number resolution. For every even $N\ge4$, the minimum depth in layers of disjoint two-mode unitaries is $\ceil{\log_2 N}$. At $N=6$ the ancillary one-particle density matrix must have rank at least 12, and at least 16 optical modes must be detected. If a four-photon, three-level Greenberger--Horne--Zeilinger state is supplied on twelve specified rails, the minimum gate count is 24. Allowing the source to supply a passively rotated state reduces the analyzer minimum to 14. We obtain the lower bounds from coefficient constraints at equality and exhibit circuits attaining them. All costs start with the resource state already supplied.
+\end{abstract}
+\maketitle
+
+\section{Problem and results}
+A photon budget specifies only one cost of a Bell measurement. Grice's construction attains $1-1/N$ for powers of two~\cite{grice}. Olivo and Grosshans bounded the success probability for polarization-preserving optics~\cite{olivo}. Singh obtained the fixed-photon upper bound for general passive optics~\cite{singh}. Fan gave an attaining construction for every even $N$ and characterized the equality case~\cite{fan}. For example, the six-photon analyzer in Ref.~\cite{fan} uses 16 modes. Does optimal discrimination itself require that many modes? How many elementary couplers are unavoidable even if the target unitary is allowed to vary?
+
+Each of two senders $A,B$ supplies one photon on two rails denoted $H,V$. The four equiprobable inputs are
+\begin{align}
+ \ket{\Phi^\pm}&=(\ket{HH}\pm\ket{VV})/\sqrt2,\nonumber\\
+ \ket{\Psi^\pm}&=(\ket{HV}\pm\ket{VH})/\sqrt2.
+\end{align}
+The labels can describe paths. An independently supplied state of $k=2r\ge2$ photons occupies modes orthogonal to the four signal modes. We set $N=k+2$. One static, lossless, passive unitary acts on finitely many modes including optional vacuum inputs. All outputs undergo ideal photon-number-resolving detection. Each record is assigned a label or rejected. An incorrect assignment has probability zero. Success is conditional on the specified inputs being available. The model excludes adaptive measurement and any additional degree of freedom entangled with the signal.
+
+A gate is any complex $2\times2$ unitary on two modes, as realized ideally with a tunable Mach--Zehnder interferometer and phase shifts. Phases and permutations are free. Disjoint gates may run in one layer. The depth $d$ and gate count $\gates$ exclude preparation and detector circuitry. Each mode is an orthogonal one-particle state, so a count of modes need not count spatial waveguides.
+
+\begin{table}[b]
+\caption{Minimum resources for success $5/6$ with four ancillary photons. All minima in each row can be attained simultaneously. The second source can supply a particular passive rotation of the first.}
+\label{cost}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Source at analyzer input & Rank & Modes & Gates & Depth\\
+\hline
+Three branches on fixed rails &12&16&24&3\\
+Unrestricted four-photon state &12&16&14&3
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\textit{Results.} For every positive even $k$, minimizing over the resource state and network gives
+\begin{equation}
+ d_{\min}=\Nmin\qquad(P_{\rm succ}=1-1/N).
+ \label{depth}
+\end{equation}
+Table~\ref{cost} gives the sharper results at $k=4$. Rank refers to the ancillary one-particle matrix
+$\gamma_{ij}=\langle a_j^\dagger a_i\rangle$ with trace $k$. The fixed-rail resource in the first row is the four-qutrit Greenberger--Horne--Zeilinger (GHZ) state
+\begin{equation}
+ \ket{\chi}=\frac{1}{\sqrt3}\sum_{\ell=1}^3
+ \prod_{a=1}^4 x_{\ell a}^\dagger\ket{0},
+ \label{ghz}
+\end{equation}
+where all twelve creation operators denote distinct physical rails and $\ket{0}$ is vacuum. Reordering and phasing these rails costs nothing. General rotations mixing them count toward the first row. The difference of ten gates measures a change in where the analyzer begins.
+
+\section{What equality implies}
+\label{equality}
+We use the common-axis and coefficient conditions of Fan~\cite{fan}, Theorem 2 and Eqs.~(18)--(19). For completeness, Appendix~\ref{moments} gives the moment argument underlying the reduction. It also shows why allowing arbitrary mixing initially is consistent with the grouping below. A mixed ancilla can be decomposed into pure states. At zero error each positive-weight component is error free with the same decoder. At the probability bound each must also attain equality. The rank of their positive one-particle sum is at least that of each component. We therefore prove the necessary conditions for a pure ancilla.
+
+Write creation operators as commuting variables $x_i$ at the output. The coefficient of $x^{\boldsymbol n}$ becomes a normalized Fock amplitude upon multiplication by $\sqrt{\prod_i n_i!}$. We write $F\eqsign G$ if the corresponding coefficients agree up to independent real signs, including identical zeros. This relation is the same in both conventions.
+
+After local changes of signal basis permuting the Bell projectors, the two $H$ columns have support in a group $\HH$ and the two $V$ columns in a disjoint group $\VV$. Ports receiving no signal are dark. In each group $P=H,V$ the two signal columns, viewed as linear forms, are
+\begin{equation}
+ a_P=\frac{u_{P+}+u_{P-}}{\sqrt2},\qquad
+ b_P=\frac{u_{P+}-u_{P-}}{\sqrt2}.
+ \label{cols}
+\end{equation}
+The four normalized $u_D$ have disjoint supports $D=H+,H-,V+,V-$. We choose output phases so $u_D=\sum_{i\in D} u_i x_i$ with $u_i>0$ and set $w_i=u_i^2$. Thus $\sum_{i\in D}w_i=1$ in each set. The two-photon form is
+\begin{equation}
+ S_P=a_P b_P=(u_{P+}^2-u_{P-}^2)/2.
+\end{equation}
+At equality the ancillary polynomial is
+\begin{equation}
+ \frac{1}{\sqrt{r+1}}\sum_{t=0}^r A_{2t},
+\end{equation}
+where the normalized term $A_{2t}$ has $2t$ photons in $\HH$. Each term lies in the vacuum of all four signal modes. Both $\Psi$ signs are fully identified, as are both $\Phi$ signs for all internal even counts in $\HH$. Consequently
+\begin{equation}
+ S_H A_{2t-2}\eqsign S_V A_{2t},\qquad 1\le t\le r.
+ \label{chain}
+\end{equation}
+Indeed, every internal record must cancel for one of the two signs. Starting with $A_0$, the left side of Eq.~\eqref{chain} preserves even counts in $H+$ and $H-$. For each forbidden $H$ monomial the right side vanishes identically as a polynomial in the $V$ variables. Multiplication by $S_V\ne0$ is injective. Induction gives even counts in both $H$ sets, and reverse induction gives the same in both $V$ sets. Thus $\gamma$ is block diagonal in the four sets, since moving a photon between sets changes two parities.
+
+\section{Support and rank from bunched photons}
+\label{rank}
+The next step extracts a local constraint from Eq.~\eqref{chain}. It holds even when the network and the supplied state are complex. Define
+\begin{equation}
+ q=2\lfloor r/2\rfloor,\qquad L=q+2.
+\end{equation}
+We prove that each $D$ contains at least $L$ outputs and contributes at least $L-1$ to the ancillary rank. In particular,
+\begin{equation}
+ R=\rank\gamma\ge4(L-1),\qquad M\ge4L
+ \label{modebound}
+\end{equation}
+for the number $M$ of active outputs. Additional vacua cannot reduce the input rank since passive optics preserves the one-particle spectrum.
+
+\subsection{A signed recursion}
+Following the one-variable restriction in Sec.~IV.B of Ref.~\cite{fan}, fix a $V$ output $j$ with $u_j>0$. Extract the coefficient of $x_j^{k-2t}$ in $A_{2t}$, setting all other $V$ variables to zero. Denote the remaining $H$ polynomial by $C_t$. Equation~\eqref{chain} implies $S_H C_{t-1}\eqsign [x_j^2]S_V\,C_t$, where $[x_j^2]S_V\ne0$. Since $C_r=A_k\ne0$, iteration backwards yields $C_0\ne0$. Now keep just one $H$ set $D$, put $y_i=u_i x_i$, and absorb the successive nonzero scalar factors. The restricted polynomials obey
+\begin{equation}
+ F_0=1,\quad F_t\eqsign\Big(\sum_{i\in D}y_i\Big)^2 F_{t-1},
+ \quad \sum_{i\in D}w_i\partial_{y_i}F_t=0.
+ \label{rec}
+\end{equation}
+The derivative is annihilation in the signal mode $u_D$. The restriction commutes with this operation. Every pure power $y_i^{2t}$ has coefficient $\pm1$, by induction. Reversing the chain treats each $V$ set.
+
+Fix $i\in D$. For $l\ne i$ define
+\begin{equation}
+ b_t(i,l)=
+ \frac{[y_i^{2t-1}y_l]F_t}{2[y_i^{2t}]F_t},\quad
+ b_t(i,i)=t,\quad b_0(i,l)=0,
+\end{equation}
+using the ratio only for $t\ge1$. The two contributions from $y_i^2$ and $2y_i y_l$ in Eq.~\eqref{rec}, and the coefficient of $y_i^{2t-1}$ in its derivative constraint, give
+\begin{align}
+ b_t(i,l)&=\pm(1+b_{t-1}(i,l)),\nonumber\\
+ \sum_l w_l b_t(i,l)&=0.
+ \label{brec}
+\end{align}
+Thus $b_t$ is an integer of parity $t$ and magnitude at most $t$. Moreover, the vector $(u_l b_t(i,l))_{l\in D}$ belongs to $K_D=\supp\gamma|_D$. To see this, return to the $x$ variables and differentiate $2t-1$ times in $x_i$. The coefficients of the resulting linear form are proportional to this vector. Any annihilator in the local kernel of $\gamma$ kills the original ancillary state and commutes with all other annihilators. Equivalently, all these partial derivatives are linear combinations of the one-photon states obtained by contracting the other $k-1$ photons.
+
+\subsection{A matrix bound}
+For $r=1$, Eq.~\eqref{brec} already gives a nonzero vector in $K_D$ orthogonal to $u_D$, and $w_i\le1/2$. For $q\ge2$ define
+\begin{align}
+ g_{il}&=\frac{(1+b_q(i,l))^2-1}{q(q+2)}\nonumber\\
+ &=\frac{1}{L}+\frac{2}{qL}\sum_{t=1}^q b_t(i,l).
+ \label{g}
+\end{align}
+The identity telescopes using $b_t^2=(1+b_{t-1})^2$. Even $q$ makes $1+b_q$ odd. Hence
+\begin{equation}
+ 0\le g_{il}\le1,\qquad g_{ii}=1,\qquad
+ \sum_l w_lg_{il}=1/L.
+\end{equation}
+It follows directly that $w_i\le1/L$. To bound rank, put $G_{il}=u_i u_l g_{il}$. Its rows lie in the span of $u_D$ and $K_D$, and
+\begin{equation}
+ \tr G=1,\qquad
+ \|G\|_F^2\le\sum_{i,l} w_i w_l g_{il}=1/L.
+\end{equation}
+For the orthogonal projector $P$ onto the range of $G$, Cauchy--Schwarz gives
+$1=|\tr(P^\dagger G)|\le\sqrt{\rank G}\,\|G\|_F$.
+Thus $1+\dim K_D\ge\rank G\ge L$. This proves Eq.~\eqref{modebound} without requiring symmetry of $G$.
+
+\subsection{Depth and the four-photon case}
+By Eq.~\eqref{cols} each signal column in the common-axis basis has at least $2L$ nonzero outputs. A physical input column is a linear combination of two such columns with disjoint supports. Its support therefore has size at least $2L\ge N$. Each disjoint two-mode layer at most doubles the support of an input column. This proves $d\ge\Nmin$. For $k=4$, $L=4$ gives $R\ge12$, $M\ge16$, and $w_i\le1/4$.
+
+A separate graph argument applies when the source may supply any state. Follow wire labels through free permutations. Introduce an edge each time two wires couple. Each connected component containing signal must contain an input rail from each sender by Eq.~\eqref{cols}, which gives equal nonzero total intensities for the two senders at every active output, summing over each sender's two physical columns. Hence at most two components contain signal. Connecting at least 16 vertices in at most two components requires at least 14 gates.
+
+
+\section{Why the specified GHZ input costs 24 gates}
+\label{fixed}
+A lower bound on the number of gates for one prescribed matrix need not bound the cost of performing a measurement. Here we first show that \emph{every} optimal matrix for Eq.~\eqref{ghz} must spread all sixteen physical columns. We then apply the matrix entropy method of Ailon~\cite{ailon}.
+
+\subsection{Factorization of the middle component}
+For this step any pure four-photon auxiliary state suffices. We prove that the component $A_2$ must factor across $\HH$ and $\VV$. Write $h,v$ for two-photon records in the respective groups and use normalized Fock amplitudes. When $S_V(v)\ne0$, define the $H$ polynomial $R_v$ by its amplitudes
+\begin{equation}
+ R_v(h)= A_2(h,v)/S_V(v).
+\end{equation}
+For fixed $v$, Eq.~\eqref{chain} at $t=2$ gives $S_H R_v\eqsign A_4$. Multiplication by $S_H$ adds two photons in orthogonal, previously empty modes and is isometric. Thus $\|R_v\|=1$. Where $S_V(v)=0$, the slice of $A_2$ is zero by injectivity.
+
+Choose $v_0$ with two photons at the same active $V$ output $j$. In Eq.~\eqref{chain} at $t=1$, take all four $V$ photons at $j$. There is only one split into two occupations of two photons each. Consequently
+\begin{equation}
+ S_H(h) A_0(4_j)=\pm\sqrt6\, S_V(2_j) A_2(h,2_j).
+\end{equation}
+The right-hand side is nonzero for some $h$. Normalization therefore gives $R_{v_0}\eqsign S_H$ after removing a common phase. Within each $H$ set $D$, use $y_i=u_i x_i$ as before and let $\eta_D=\pm1$ be its sign. The reference slice reads
+\begin{equation}
+ R_{v_0}|_D=\frac{\eta_D}{2}\sum_{i,l\in D} E_{il} y_i y_l,
+ \qquad E_{il}=E_{li}\in\{1,-1\}.
+\end{equation}
+Write the general slice $R_v$ in this form with a symmetric complex matrix $B$ replacing $E$. Neither slice has terms crossing the two sets, by parity. Since $S_H R_v$ and $S_H R_{v_0}$ have equal coefficient magnitudes, comparison of $y_i^4$ and $y_i^3y_l$ gives
+\begin{equation}
+ |B_{ii}|=1,\quad
+ |B_{ii}+B_{il}|=|E_{ii}+E_{il}|\in\{0,2\}.
+\end{equation}
+Both alternatives imply $|B_{il}|\ge1$. The two slices have the same norm and all weights are positive, forcing $|B_{il}|=1$ throughout. Then $B_{il}/B_{ii}=E_{il}/E_{ii}$. Symmetry fixes one common phase $\lambda_D$ per set.
+
+For $i,l$ in opposite $H$ sets compare $y_i^2 y_l^2$. This requires
+$|\lambda_+ E_{ii}+\lambda_- E_{ll}|=|E_{ii}+E_{ll}|$.
+Both possible right-hand sides force $\lambda_+=\lambda_-$. Every nonzero slice is proportional to the reference slice. We have proved
+\begin{equation}
+ A_2=R_H R_V,\qquad \|R_H\|=\|R_V\|=1.
+ \label{factor}
+\end{equation}
+Taking absolute squares in Eq.~\eqref{chain} and summing over the other group gives the coefficientwise magnitude identities
+\begin{align}
+ |R_P|&=|S_P|\quad(P=H,V),\nonumber\\
+ |A_4|&=|S_H R_H|,\qquad |A_0|=|S_V R_V|.
+ \label{magnitudes}
+\end{align}
+Here $R_H,R_V$ are two-photon forms. Their internal structure still depends on the supplied state.
+
+\subsection{Identifying the physical columns}
+Now specialize to Eq.~\eqref{ghz}. Let $X_{\ell a}$ be its twelve orthonormal output linear forms. The one-particle matrix is one third of the projector onto their span $K$. The four blocks of $K$ have dimension three each by Eq.~\eqref{modebound}. Let $T_D$ reverse the signs of all modes in $D$. Even parity makes $T_D$ a symmetry of the ancillary polynomial. Its restriction to $K$ has exactly three negative eigenvalues.
+
+We need a property of the polynomial $P=\sum_{\ell}\prod_a X_{\ell a}$. Any unitary preserving $P$ permutes the twelve axes up to phases and sends quartets to quartets. Indeed, the second directional derivative $\partial_z^2P$ vanishes precisely when the direction $z$ has at most one nonzero coordinate in each quartet. The mixed derivatives within quartets are all distinct monomials. This zero set is a union of $4^3$ coordinate three-planes, each choosing one axis per quartet. Any invertible symmetry permutes the maximal planes, since a complex linear space cannot be a finite union of proper subspaces. Their one-dimensional intersections recover exactly the coordinate axes. For two different axes, the mixed derivative is nonzero exactly within one quartet. These observations give the stated permutation property on the direction space and hence also on the forms.
+
+An involution exchanging two quartets has four transposed axis pairs, each contributing a negative eigenvalue. Thus every $T_D$ preserves each quartet separately. The product $T_H=T_{H+}T_{H-}$ also does so, and preserves each quartet monomial since the three have disjoint variables.
+
+Within a quartet, fixed axes of $T_H$ are pure $H$ or pure $V$. A transposed pair, after phasing, has the form $(a_V\pm b_H)/\sqrt2$ for normalized orthogonal modes. Its product splits equally in probability between $a_V^2$ and $b_H^2$. An even number of fixed axes must be negative. The resulting sector weights for one normalized quartet are given in Table~\ref{quartets}.
+\begin{table}
+\caption{Sector probabilities for one quartet. The subscript gives the number of photons in $\HH$.}
+\label{quartets}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Action on the four axes & $p_0$ & $p_2$ & $p_4$\\
+\hline
+Four fixed $V$ &1&0&0\\
+Four fixed $H$ &0&0&1\\
+Two fixed $H$, two fixed $V$ &0&1&0\\
+One transposition, two fixed $V$ &$1/2$&$1/2$&0\\
+One transposition, two fixed $H$ &0&$1/2$&$1/2$\\
+Two transpositions &$1/4$&$1/2$&$1/4$
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The quartet subspaces are mutually orthogonal and invariant under the $H,V$ projectors $(I\mp T_H)/2$. Thus contributions from different quartets to $A_2$ have orthogonal supports on \emph{both} sides. Their Schmidt ranks add. Equation~\eqref{factor} permits only one contributing quartet, which must supply unit middle weight before the common factor $1/3$. Table~\ref{quartets} now forces one quartet of each of the first three types. In particular, $R_H$ consists of two original physical columns $f,g$ and $A_4$ of another four $F_1,\ldots,F_4$, up to phases. The same statement holds on the $V$ side.
+
+\subsection{Probability per output and entropy}
+At any $H$ output $i$, compare the ordinary polynomial coefficients of $x_i^2$ and $x_i^4$ in Eq.~\eqref{magnitudes}. They give
+\begin{align}
+ \frac{|f_i|^2+|g_i|^2}{2}&\ge |f_i g_i|=w_i/2,\nonumber\\
+ \frac{1}{4}\sum_{a=1}^4|F_{ai}|^2
+ &\ge\left|\prod_{a=1}^4 F_{ai}\right|^{1/2}=w_i/2.
+\end{align}
+Both sides of each inequality sum to one over $\HH$. Thus equality holds in each arithmetic-geometric mean inequality at every port. Every one of these six columns has probability $w_i/2\le1/8$ at $i$. The same argument applies in $\VV$. Equation~\eqref{cols} implies the same bound for the signal columns, including in the original physical basis because the two axis columns of each sender have disjoint supports.
+
+Following Ailon~\cite{ailon}, define an entropy for the full matrix $U$, including columns for vacuum inputs, by
+\begin{equation}
+ \mathcal E(U)=-\sum_{i,j}|U_{ij}|^2\log_2 |U_{ij}|^2,
+\end{equation}
+with $0\log 0=0$. Each of the sixteen specified columns contributes at least three bits. The identity has potential zero. A two-mode gate mixes two rows. In column $j$, their total probability $p_j$ is unchanged, and their entropy can increase by at most $p_j$ bits by the binary entropy bound. Row normalization gives $\sum_j p_j=2$. Thus
+\begin{equation}
+ 2\gates\ge\mathcal E(U)\ge48.
+\end{equation}
+This argument allows arbitrary splitting ratios and complex phases. It constrains the entire class of analyzers attaining the probability bound for the specified source.
+
+\section{Attaining circuits}
+\label{attain}
+We give an explicit ordering of the Walsh construction using translations as in Ref.~\cite{fan}. Let $d=\Nmin$ and label the $2^d$ inputs in each of two groups $P=H,V$ by integers starting at zero. Label $j$ corresponds to physical port $2j+1$ for $H$ and $2j+2$ for $V$. The senders occupy labels 0 and 1. In both groups use
+\begin{equation}
+ W_{yj}=2^{-d/2}(-1)^{y\cdot j},\quad
+ W=\left(\frac{1}{\sqrt2}
+ \begin{bmatrix}1&1\\1&-1\end{bmatrix}\right)^{\otimes d}.
+\end{equation}
+The dot is a binary inner product modulo two. In layer $b+1$, for $0\le b<d$, pair each label with bit $b$ clear with the label obtained by setting that bit. Each pair receives the displayed two-mode transformation, with the smaller label first.
+
+Let $B_t$ be the union of blocks $\{2^{b+1},\ldots,2^{b+2}-1\}$ for the set bits $b$ of $t$. Thus $B_0=\varnothing$ and $|B_t|=2t$. All indices fit since $r<2^{d-1}$. Write $P[J]$ for the product of input creation operators on the labels in $J$ of group $P$. Supply
+\begin{equation}
+ \ket{\chi_r}=\frac1{\sqrt{r+1}}\sum_{t=0}^r
+ H[B_t]V[B_{r-t}]\ket{0}.
+ \label{example}
+\end{equation}
+
+To check the decoder, put $z_t=2^{1+\nu_2(t)}$ for $t>0$, with $\nu_2(t)$ the exponent of two dividing $t$. Incrementing $t-1$ clears its trailing ones and sets the next bit. Hence $\{0,1\}\cup B_{t-1}$ consists of the interval $[0,z_t)$ and unchanged higher blocks. Bitwise exclusive OR with $z_t$ moves that interval to $[z_t,2z_t)$ and preserves each higher block. Thus
+\begin{equation}
+ (\{0,1\}\cup B_{t-1})\oplus z_t=B_t,
+\end{equation}
+where the operation acts on each element.
+
+Translating a set of occupied input columns by $z$ multiplies a fixed output amplitude by $(-1)^{\sum_y n_y(y\cdot z)}$, including collisions. For an internal count $2t$ in $\HH$, the two $\Phi$ sources differ by translations $z_t$ in $\HH$ and $z_{r-t+1}$ in $\VV$. Multiply the two signs to read the Bell sign. For odd counts the $\Psi$ sources differ by translation 1 on both sides, which exchanges the signal labels and preserves every $B_t$. The same sign rule applies. Only counts 0 and $N$ in $\HH$ are rejected. Their combined probability conditional on either $\Phi$ is $1/(r+1)$, giving average rejection $1/N$. This proves attainability in Eq.~\eqref{depth}.
+
+For $k=4$, the three occupation lists in physical port order are $(10,12,14,16)$, $(5,6,7,8)$, and $(9,11,13,15)$. They realize Eq.~\eqref{ghz}. Two eight-mode transforms use eight gates per layer for three layers. In layer one, six gates see only ancillary inputs. In layer two, the four gates on labels $4,\ldots,7$ across the two groups also see only ancillary inputs. These ten gates can be applied in their original relative order at the source, commuting past disjoint signal gates. The remaining $2+4+8=14$ gates give identical output amplitudes when the source supplies the rotated state. This realizes both rows of Table~\ref{cost}.
+
+\subsection{If the common axis is transverse}
+Table~\ref{cost} minimizes over all axis choices. If the common axis in the physical rail basis is prescribed to be $X$ or $Y$ at $k=4$, each physical signal column combines two disjoint axis columns with equal magnitudes. It covers at least sixteen outputs with probability at most $1/16$ each. The required depth is then at least four. For the fixed source the entropy bound rises to $12\times3+4\times4=52$ bits, requiring 26 gates.
+
+For a freely chosen source each active output receives all four physical signal columns, so the four input wires lie in one connected component with at least sixteen vertices. Fifteen gates could work only on a tree of sixteen vertices with every edge used once. In that case all vertices would be active. Between every pair of signal input vertices there would have to be a directed path in each direction in circuit time, as each input has nonzero amplitude at the output of the other wire. A unique tree path of two or more edges cannot have increasing gate times in both directions. All four signal vertices would have to be pairwise adjacent, which a tree forbids. Thus at least sixteen gates are required.
+
+Both transverse bounds are attained by adding one two-mode basis change on each sender before the circuits above. Use a single-qubit Clifford mapping the prescribed axis to $Z$ on the first sender and its complex conjugate on the second. This pair of rotations permutes the four Bell projectors and costs one extra layer.
+
+\section{Discussion}
+The rank test rules out any ancillary state confined to fewer than twelve one-particle modes at $5/6$. For example, two dual-rail pairs occupy at most eight such modes. The test alone gives no sharp success bound for that restricted family. It also leaves open the classification of all minimum-rank ancillary states. At general even photon number the depth result is exact, whereas Eq.~\eqref{modebound} need not match the size of the displayed Walsh circuit. The analysis concerns ideal conditional probabilities. Loss, source readiness, and routing restrictions require separate accounting.
+
+\textit{Reproducibility.} The accompanying \texttt{verify.py} checks the six-photon circuit by integer polynomial expansion, compares the two gate orderings, and checks the translation rule for a finite range of budgets. These tests concern the examples. The necessity statements follow from the analytic arguments.
+
+\begin{acknowledgments}
+OpenAI Codex assisted with the mathematical analysis, preparation of the manuscript, and verification code.
+\end{acknowledgments}
+
+
+\appendix
+\section{Moment reduction at equality}
+\label{moments}
+For clarity we give the argument for the structural facts used in Sec.~\ref{equality}, following Singh~\cite{singh} for the probability bound and Fan~\cite{fan} for the equality argument. Denote the two signal isometries by $X,Y$, with rows $X_i,Y_i$. Write
+\begin{equation}
+ X_i^\dagger X_i=\alpha_i(I+\boldsymbol d_i\cdot\boldsymbol\sigma),
+ \quad
+ Y_i^\dagger Y_i=\beta_i(I+\boldsymbol e_i\cdot\boldsymbol\sigma),
+\end{equation}
+where the directions on nonzero rows are unit vectors and $\boldsymbol\sigma$ denotes the Pauli matrices. Both $\alpha_i$ and $\beta_i$ sum to one. Let $E_z$ be the two-qubit effect of record $z$ and set $p_z=\tr E_z/4$. Splitting outcomes includes any randomized decoder. Counting photons at port $i$ gives
+\begin{align}
+ \sum_z n_i(z)E_z={}&\gamma_{ii}I_4+X_i^\dagger X_i\otimes I\nonumber\\
+ &+I\otimes Y_i^\dagger Y_i.
+ \label{moment}
+\end{align}
+Cross terms vanish because each independent input space has fixed photon number. An accepted effect is proportional to a Bell projector by positivity and zero error, so both local Bloch vectors vanish. The Bloch vectors of any normalized effect have length at most one. Taking local components of Eq.~\eqref{moment} gives
+\begin{equation}
+ \sum_{z\ {\rm rejected}} n_i(z)p_z\ge\max(\alpha_i,\beta_i).
+\end{equation}
+Summing over ports yields $N P_{\rm fail}\ge1$.
+
+At equality $\alpha_i=\beta_i$ everywhere and both local bounds saturate. All photons of a rejected record therefore occupy active ports sharing one ordered pair $g=(\boldsymbol d,\boldsymbol e)$ of local directions. Its normalized effect has pure marginals and is their product. A port with $\alpha_i=0$ never occurs on rejection. For $\mu\ne\nu$, the $\sigma_\mu\otimes\sigma_\nu$ component of both Eq.~\eqref{moment} and any accepted effect vanishes. At active ports this forces $d_\mu e_\nu=0$. Thus each pair lies on one Cartesian axis.
+
+Let $P_g$ project onto ports with pair $g$, set $W_g=2\sum_{i\in g}\alpha_i$, and denote their total occupation by $Y_g^{\rm cnt}$. Define
+\begin{align}
+ \Gamma&=\gamma+YY^\dagger/2,\qquad
+ f_g=P_g X\ket{+\boldsymbol d}/\sqrt{W_g},\nonumber\\
+ \mu_g&=\tr(P_g\Gamma),\qquad t_g=f_g^\dagger\Gamma f_g.
+\end{align}
+Here $\ket{\pm\boldsymbol d}$ have opposite Bloch vectors. Compare the two inputs on $A$ with $B$ maximally mixed. The difference in the expectation of $Y_g^{\rm cnt}(Y_g^{\rm cnt}-1)$ receives no accepted contribution because the marginals are unbiased. Rejection in $g$ has prior weight $W_g/(2N)$ by first-moment equality. Its probability doubles for the positive input and vanishes for the negative input. All $N$ photons then lie in $g$, so the difference is $(N-1)W_g$.
+
+Alternatively the background after removing $A$ has one-particle matrix $\Gamma$. Adding one photon in a mode $s$ orthogonal to that background changes the factorial moment by
+\begin{equation}
+ 2\|P_gs\|^2\tr(P_g\Gamma)+2s^\dagger P_g\Gamma P_gs.
+\end{equation}
+These are the direct and exchange terms in the normally ordered sum $\sum_{i,j\in g}a_i^\dagger a_j^\dagger a_j a_i$. Terms with two annihilations in $s$ vanish. The two signal choices project to $\sqrt{W_g}f_g$ and zero, respectively. Equating the differences gives
+\begin{equation}
+ \mu_g+t_g=(N-1)/2,\qquad 0\le t_g\le\mu_g.
+\end{equation}
+There are at most four groups since $\sum_g\mu_g\le N-1$. Four would require $t_g=\mu_g$ for all $g$, with all background supported in the span of the four $f_g$. The two $A$ columns also lie there, so the four orthonormal signal columns exhaust the span, impossible for a nonvacuum ancilla. The balances $\sum_g W_g\boldsymbol d_g=\sum_g W_g\boldsymbol e_g=0$ require at least two groups on each axis used. Thus only one axis occurs. On this axis the $2\times2$ table of sign weights has equal row and column sums, so its opposite entries are equal. Exactly two opposite groups remain.
+
+A common Clifford basis change with complex conjugation on the second qubit, followed if needed by a local Pauli flip, permutes Bell projectors and takes the pairs to $(+Z,+Z)$ and $(-Z,-Z)$. These define $\HH$ and $\VV$. Each $f_g$ is now a full $A$ column and $t_g=0$. Thus $\sum_g\mu_g=N-1$, leaving only dark outputs outside the groups.
+
+Finally let $G(z)$ be the probability generating polynomial for the ancillary count in $\HH$. The $HH$ and $VV$ inputs have identical probabilities on each accepted outcome. Their rejections occur entirely at counts $N$ and 0, respectively, each with conditional weight $2/N$. Because the signal modes are empty in the ancillary state and confined to the two groups,
+\begin{equation}
+ (z^2-1)G(z)=\frac{2}{N}(z^N-1).
+\end{equation}
+Division gives equal weights on counts $0,2,\ldots,k$. The only rejected effects are proportional to the projectors on $HH$ or $VV$ at the endpoints. Hence both $\Psi$ signs and internal $\Phi$ sectors must be fully resolved.
+
+To obtain Eq.~\eqref{cols}, write the two signal columns in $\HH$ as $a,b$ and those in $\VV$ as $c,d$. Their paired magnitudes agree by $\alpha_i=\beta_i$. For a chosen active $V$ port $j$, choose a monomial of $A_0$ with the highest nonzero power of $x_j$. Add one photon at $j$ and one at an arbitrary $H$ port $i$. At this count the $V$ signal must supply the photon at $j$ by maximality. Cancellation of one $\Psi$ sign yields $a_i d_j=\pm b_i c_j$. Thus all ratios $b_i/a_i$ and $d_j/c_j$ agree up to signs. A single common phase on sender $B$ removes their common factor, preserving every Bell projector. Column orthogonality puts half the weight in each sign set, as claimed.
+
+\begin{thebibliography}{9}
+\bibitem{grice} W. P. Grice, Arbitrarily complete Bell-state measurement using only linear optical elements, \href{https://doi.org/10.1103/PhysRevA.84.042331}{Phys. Rev. A \textbf{84}, 042331 (2011)}.
+\bibitem{olivo} A. Olivo and F. Grosshans, Ancilla-assisted linear optical Bell measurements and their optimality, \href{https://doi.org/10.1103/PhysRevA.98.042323}{Phys. Rev. A \textbf{98}, 042323 (2018)}.
+\bibitem{singh} M. Singh, Optimal unambiguous dual-rail Bell-state measurement with linear optics and two ancillary photons, \href{https://doi.org/10.5281/zenodo.22027980}{Zenodo, v1.1.0 (2026)}, Corollary 6.
+\bibitem{fan} J. Fan, Optimal linear-optical Bell measurements at every even photon number, \href{https://doi.org/10.5281/zenodo.25481703}{Zenodo preprint (2026)}, Theorems 1 and 2.
+\bibitem{ailon} N. Ailon, A lower bound for Fourier transform computation in a linear model over $2\times2$ unitary gates using matrix entropy, \href{https://arxiv.org/abs/1305.4745}{arXiv:1305.4745 (2013)}.
+\end{thebibliography}
+\end{document}

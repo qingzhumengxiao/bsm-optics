@@ -1,0 +1,331 @@
+\documentclass[aps,pra,reprint,amsmath,amssymb,nofootinbib,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks,pdfauthor={YuYangSun},pdftitle={A sharp 75 percent bound for optical Bell measurements with two independent pairs and matched analyzers}]{hyperref}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+
+\newcommand{\ps}{P_{\mathrm{succ}}}
+\newcommand{\sg}{\{-1,1\}}
+\newcommand{\co}[1]{\overline{#1}}
+
+\newcommand{\Id}{\mathbb I}
+\begin{document}
+\title{A sharp 75\% bound for optical Bell measurements with two independent pairs and matched analyzers}
+\author{YuYangSun}
+\noaffiliation
+
+\begin{abstract}
+Can two independently prepared photon pairs improve on a Bell measurement assisted by one maximally entangled pair? We prove a sharp upper bound of $3/4$ for the average unambiguous discrimination probability of four equiprobable dual-rail Bell states in two classes of static passive interferometers. Each auxiliary pair is a superposition of $HH$ and $VV$, with independently adjustable weights. The two rail groups undergo conjugate isometries with arbitrary auxiliary phases, or identical complex isometries with real effective amplitude ratios. We allow arbitrarily many vacuum modes and ideal photon-number resolution. For biased pairs, a bound using only total rail populations can exceed $3/4$. We relate two count sectors through a common product distribution of amplitude ratios and bound how often their two cancellation conditions hold simultaneously. An exact rational interval certificate closes the proof. The bound leaves open the case of two unrelated analyzers and more general rail mixing.
+\end{abstract}
+\maketitle
+
+\section{Question and result}
+An entangled two-photon ancilla raises the success probability of a static optical Bell measurement to $3/4$ in the first stage of Grice's construction~\cite{Grice}. Adding a second, independent pair is a natural alternative to preparing a joint four-photon resource. For two standard auxiliary Bell pairs, the polarization count bound of Olivo and Grosshans~\cite{OG} already gives $3/4$ in any polarization-preserving interferometer. Its force depends on the populations of the auxiliary state. Deliberately changing both pairs' weights can weaken that bound. A separate constraint on source size in a preprint by Fan~\cite{Fan} excludes exact attainment of $5/6$ by two independent two-photon blocks. This leaves a range of intermediate probabilities to investigate.
+
+We consider a lossless passive interferometer preserving two mode groups $H,V$, which can label polarization or paths. Detection resolves every output occupation. A conclusive record must have zero probability for each of the other three inputs. We average uniformly over
+\begin{align}
+ \ket{\Phi^\pm}&=(\ket{HH}\pm\ket{VV})/\sqrt{2},\\
+ \ket{\Psi^\pm}&=(\ket{HV}\pm\ket{VH})/\sqrt{2}.
+\end{align}
+Each ket uses two distinct spatial inputs. Let $T$ label these two inputs and $A,B$ label two further disjoint input pairs. The independently prepared auxiliary state is
+\begin{equation}
+ \ket{\Gamma}=\frac{\ket{VV}_A+a\ket{HH}_A}{\sqrt{1+|a|^2}}
+ \otimes\frac{\ket{VV}_B+b\ket{HH}_B}{\sqrt{1+|b|^2}} .
+ \label{eq:anc}
+\end{equation}
+We include the pure $HH$ limits. The success probability is conditional on these inputs being available. All other degrees of freedom are indistinguishable.
+
+\textit{Theorem.} Let $U,V$ be the isometries on the six relevant columns in the $H,V$ groups. After output relabeling, row phases and the column-phase convention below, suppose either
+\begin{enumerate}
+\item $V=\co U$, with arbitrary $a,b$, or
+\item $V=U$, with real $a,b$ of either sign.
+\end{enumerate}
+Then $\ps\le 3/4$. The bound is attained in both classes. Arbitrarily many extra vacuum inputs are allowed, with a finite mode count.
+
+In the phase convention, if the physical $V$ has additional column factors of unit modulus, let $c_T,c_A,c_B$ be their products within each input pair. Replace the physical $a,b$ by $a c_T/c_A,b c_T/c_B$ in the theorem. Indeed, a term contributing to a $\Phi$ amplitude gains the product of $c_X$ for each pair $X$ occupying $V$. Dividing out common factors gives these effective ratios. Any change to the $\Psi$ amplitudes is harmless for an upper bound granting them unit success. Output row phases multiply all contributions to a record equally. The first class includes identical real interferometers with arbitrary auxiliary phases.
+
+\section{Population bound and the gap}
+Write $R=|a|^2$, $S=|b|^2$, $M=R+S$, $t=RS$, and $N=1+M+t$. The probabilities for zero, two, and four auxiliary $H$ photons are
+\begin{equation}
+ (w_0,w_2,w_4)=(1,M,t)/N.
+\end{equation}
+The total $H$ count $m$ is odd for $\Psi$ and even for $\Phi$. For $\Phi$, only $m=2,4$ admit contributions from both signal terms. For each record the two amplitudes before the Bell sign must agree up to a sign for unambiguous identification. Averaging over $\Phi^\pm$, a successful record contributes the squared modulus of either source amplitude, with the common Bell factor $1/\sqrt2$ removed. Summing the smaller available weight in each sector yields~\cite{OG}
+\begin{align}
+ p_2&\le\min(w_0,w_2),\quad p_4\le\min(w_2,w_4),\nonumber\\
+ \ps&\le\tfrac12+\tfrac12(p_2+p_4),
+ \label{eq:count}
+\end{align}
+where $p_m$ denotes that sector's contribution conditional on a uniformly chosen $\Phi$ input. For $a=b=1/\sqrt{2}$ the weights are $(4,4,1)/9$. Equation~\eqref{eq:count} alone permits $7/9$.
+
+If a pair has a single component then one extreme weight vanishes and $p_2+p_4\le1/2$. If $(1-R)(1-S)\le0$, the same follows from $w_0+w_4\le1/2$. These observations hold even for unrelated analyzers. Otherwise we may exchange $H,V$ globally and interchange $A,B$ so that
+\begin{equation}
+ 0<s=\sqrt S\le r=\sqrt R<1 .
+\end{equation}
+
+\section{One distribution for both count sectors}
+Let $f_X(h)$ be the normalized Fock amplitude for two photons, one in each input of pair $X$, to give record $h$ after $U$. Let $g_{XY}(v)$ likewise denote the four-photon amplitude from pairs $X,Y$ for record $v$. Use a tilde for the corresponding amplitudes after $V$. The following products give the two interfering contributions with the common factor $1/\sqrt{2N}$ suppressed. In the first row the record is $(h,v)$ in $(H,V)$ order, and in the second it is $(v,h)$.
+\begin{align}
+ m=2:\quad & f_T\widetilde g_{AB},\quad
+ a f_A\widetilde g_{TB}+b f_B\widetilde g_{TA},\nonumber\\
+ m=4:\quad & ab\widetilde f_T g_{AB},\quad
+ b\widetilde f_A g_{TB}+a\widetilde f_B g_{TA}.
+ \label{eq:parts}
+\end{align}
+The terms for $m=4$ are listed in reverse signal order, which preserves the cancellation test. In each sector, a zero first contribution precludes a conclusive result.
+
+Draw $h,v$ independently with probabilities $|f_T(h)|^2$ and $|g_{AB}(v)|^2$. This reference distribution indexes both rows of Eq.~\eqref{eq:parts}. It is an analytical device, independent of any actual choice of Bell state. On its support, set
+\begin{align}
+ X&=\left(\frac{a f_A}{r f_T},\frac{b f_B}{s f_T}\right)^{\mathsf T},
+ &Y&=\left(\frac{\widetilde g_{TB}}{\widetilde g_{AB}},
+             \frac{\widetilde g_{TA}}{\widetilde g_{AB}}\right)^{\mathsf T}.
+\end{align}
+The resulting complex vectors are independent. Distinct input Fock states are orthonormal and an isometry preserves their inner products. In the second moment of $X$ or $Y$, the reference probability cancels the squared denominator. Excluding zero denominators removes positive semidefinite outer products. Thus
+\begin{equation}
+ \E XX^\dagger\preceq\Id_2,\qquad \E YY^\dagger\preceq\Id_2 .
+ \label{eq:mom}
+\end{equation}
+Consider the bilinear forms and their events
+\begin{align}
+ F&=r X_1Y_1+sX_2Y_2, & E&=\{F\in\sg\},\nonumber\\
+ G&=X_1Y_1/r+X_2Y_2/s, & D&=\{G\in\sg\}.
+ \label{eq:events}
+\end{align}
+For $m=2$ the ratio of the second to first contribution is $F$. For $m=4$ it is $G$ when $V=U$ and $a,b$ are real, and $\co G$ when $V=\co U$, since $a/r^2=1/\co a$ and $b/s^2=1/\co b$. Conjugation preserves membership in $\sg$. The reference weight of each record is multiplied by $1/N$ or $t/N$ in the respective sector. We obtain
+\begin{equation}
+ \ps\le\frac12+\frac{\Prob(E)+t\Prob(D)}{2N}.
+ \label{eq:goal}
+\end{equation}
+If $r=s$, then $G=F/R$, so $E,D$ are disjoint. Their weighted sum is at most 1 and Eq.~\eqref{eq:count} also gives $p_2+p_4\le1-w_0$. Taking the smaller of $w_0,1-w_0$ proves the theorem in this case. For example, the equal weight ratios $a=b=1/\sqrt2$ now give $\ps\le13/18$.
+
+Unequal ratios admit simultaneous solutions. For instance $r=4/5$, $s=3/5$ and $(X_1Y_1,X_2Y_2)=(64,-27)/35$ give $F=G=1$ algebraically. The key question is how much probability these solutions can carry under the independent draws.
+
+\section{Constraints on simultaneous solutions}
+Assume $0<s<r<1$ and $\ps>3/4$. Define
+\begin{align}
+ \epsilon &=1-\Prob(E), & \delta&=M-\Prob(E),\nonumber\\
+ e&=\epsilon/t, & z&=\delta/t,\nonumber\\
+ \pi&=\Prob(E\cap D), & \rho&=\frac{1+(1-2t)e+z}{2}.
+\end{align}
+Equation~\eqref{eq:mom} applied conditionally and then averaged gives $\E|F|^2\le M$, hence $\delta\ge0$. Since $\Prob(D)\le\epsilon+\pi$ and $\pi\le1-\epsilon$, Eq.~\eqref{eq:goal} implies
+\begin{equation}
+ \pi>\rho,\qquad e+z<1,\qquad M=1+t(z-e).
+ \label{eq:contradict}
+\end{equation}
+
+Identify each vector with its negative, adding their probabilities. All relevant events are invariant under these sign changes. A cell $(x,y)$ in $E\cap D$ is of type $+$ if $F=G$ and type $-$ if $F=-G$. Choose representatives making $F=1$ for that cell. Solving the two equations gives
+\begin{align}
+ (x_1y_1,x_2y_2)&=(u_\pm,-v_\pm),\nonumber\\
+ u_\pm&=\frac{r(1\mp S)}{R-S},\quad
+ v_\pm=\frac{s(1\mp R)}{R-S}.
+ \label{eq:uv}
+\end{align}
+All four numbers are positive. For each type, a fixed row determines at most one column and vice versa. Let the two total masses be $\pi_+,\pi_-$.
+
+On their union, $|u_+ X_1Y_1-v_+X_2Y_2|\ge u_+^2+v_+^2$. Its second moment is at most $u_+^2+v_+^2$ by independence and Eq.~\eqref{eq:mom}. Consequently
+\begin{equation}
+ \pi\le\frac{1}{u_+^2+v_+^2}
+      =\frac{M^2-4t}{M(1+t)-4t}.
+\end{equation}
+Since $\Prob(E)+t\Prob(D)\le1+t\pi$, the assumption of improvement requires $2t\pi>M+t-1$. After multiplication by the positive denominator this requires
+$(1+t-M)[4t-M(1-t)]<0$. As $M<1+t$, we have
+\begin{equation}
+ M(1-t)>4t,\quad t<\sqrt5-2<237/1000,\quad s<7/10 ,
+ \label{eq:t}
+\end{equation}
+where $s^4<t$.
+
+\subsection{Conditional bounds}
+Set $A(x)=R|x_1|^2+S|x_2|^2$ and $B(y)=R|y_1|^2+S|y_2|^2$. By Eq.~\eqref{eq:mom}, $\Prob(E\mid x)\le\E(|F|^2\mid x)\le A(x)$. With $[a]_+=\max(a,0)$, this gives
+\begin{align}
+ [1-A(x)]_+ &\le\Prob(E^c\mid x),\nonumber\\
+ \E[A(X)-1]_+ &\le M-1+\epsilon=\delta .
+ \label{eq:cost}
+\end{align}
+The same bounds hold for $B$. Cauchy--Schwarz gives
+\begin{equation}
+ \sqrt{A(x)B(y)}\ge R|x_1y_1|+S|x_2y_2| .
+ \label{eq:cs}
+\end{equation}
+On cells of type $-$, the right side equals $r+(1+R)S/(r-s)$. Since $\sqrt{AB}\le(A+B)/2$, summing the positive excesses in Eq.~\eqref{eq:cost} bounds the mass where $\sqrt{AB}\ge 1+d$ by $\delta/d$ for $d>0$.
+
+For rational bounds on this mass define
+\begin{align}
+ w&=\frac{1-z+e}{2-S(1+z-e)}=\frac{1-R(z-e)}{1+R},\nonumber\\
+ j&=\frac{R}{2/(1-s)-w},\qquad J=jz .
+\end{align}
+We have $0\le w\le1$, $1-r\le Sw$ by $1-R=S[1-R(z-e)]$, and $(1+R)/(r-s)\ge2/(1-s)$. Hence
+\begin{equation}
+ \pi_-\le J\le(1-s)/2 .
+ \label{eq:J}
+\end{equation}
+The second inequality follows from $w\le1-Rz$ using $e+z\le1$.
+
+\subsection{Crossing two cells}
+Take one type $+$ cell $(x,y)$ and any simultaneous cell $(x',y')$ with distinct row and column. At least one of the crossed cells $(x',y),(x,y')$ fails $E$ or satisfies
+\begin{equation}
+ \sqrt{AB}\ge L,\qquad L=1+s(2-sw)>1 .
+ \label{eq:cross}
+\end{equation}
+
+To see this, choose representatives with $F=1$ on the two original cells. Write $\alpha=ru_+$, $\beta=sv_+$, $\alpha'=ru_\pm$, $\beta'=sv_\pm$ using the type of the second cell. Then $\alpha=1+\beta$, $\alpha'=1+\beta'$ and $\beta'\ge\beta>0$. Define
+\begin{align}
+ a_1=\alpha x'_1/x_1,\quad &b_1=\beta x'_2/x_2,\nonumber\\
+ a_2=\alpha y'_1/y_1,\quad &b_2=\beta y'_2/y_2 .
+\end{align}
+Equation~\eqref{eq:uv} gives $a_1a_2=\alpha\alpha'$, $b_1b_2=\beta\beta'$. The crossed values of $F$ are $a_i-b_i$. Assume both pass $E$. If they have the same sign, choose both $+1$ by reversing $x',y'$ together if needed. Then $b_1+b_2=\beta+\beta'$, so one of the $b_i$ is $\beta$. This forces $x'=x$ or $y'=y$.
+
+For opposite signs take $a_1-b_1=-1$ and $a_2-b_2=1$. Then $a_1-a_2=\beta+\beta'$ and $a_1a_2=\alpha\alpha'$. The roots are real and either $a_1$ or $-a_2$ is at least $\beta+\sqrt{\alpha^2+\beta^2}>1$. The corresponding $|b_i|$ exceeds 2. Equation~\eqref{eq:cs} at this crossed cell gives $\sqrt{AB}\ge r+2s\ge L$. This argument also covers complex vectors.
+
+\section{Concentration on a single cell}
+Write $p_i,q_i$ for the row and column probabilities at each type $+$ cell, so $\pi_+=\sum_i p_iq_i$. The probability of failing $E$ or reaching the threshold in Eq.~\eqref{eq:cross} is at most
+\begin{equation}
+ D_0=\epsilon+\frac{\delta}{L-1}=te+\frac{Rsz}{2-sw}.
+\end{equation}
+Let $c=43/100$ and $b_0=\rho-J$. Appendix~\ref{app:cert} certifies
+\begin{equation}
+ b_0>c,\qquad b_0(b_0-c)\ge2(1-b_0)D_0.
+ \label{eq:b0}
+\end{equation}
+In particular, $\pi_+>b_0$ by Eqs.~\eqref{eq:contradict} and \eqref{eq:J}. Let $C=\max_i p_iq_i$. Distinct type $+$ cells use different rows and columns. Each unordered pair produces two crossed cells outside type $+$, at least one of which contributes to the event bounded by $D_0$. No crossed cell is repeated across distinct unordered pairs. Thus
+\begin{align}
+ \pi_+^2-C\pi_+
+ &\le2\sum_{i<j}(p_iq_j)(p_jq_i)\nonumber\\
+ &\le2(1-\pi_+)D_0 .
+\end{align}
+Together with Eq.~\eqref{eq:b0}, this implies $C\ge c$. The value $c$ is an auxiliary constant for the proof.
+
+\subsection{Mass sharing the selected row or column}
+Let $(x_0,y_0)$ attain $C=pq$, with row and column probabilities $p,q$. Put $A_0=A(x_0)$, $B_0=B(y_0)$. From $p\norm{x_0}^2\le1$ we have $p A_0\le R$. Equation~\eqref{eq:cost} then gives on both sides
+\begin{equation}
+ c\le C\le p,q\le U_*=R+\epsilon=1-S+tz\le1 .
+ \label{eq:U}
+\end{equation}
+By Eq.~\eqref{eq:uv}, the only other simultaneous cell in column $y_0$ has row $Kx_0$, where
+\begin{equation}
+ K=\operatorname{diag}(\kappa_1,\kappa_2),\quad
+ \kappa_1=\frac{1+S}{1-S},\quad \kappa_2=\frac{1+R}{1-R}.
+\end{equation}
+The corresponding column in row $x_0$ is $Ky_0$. Denote their marginal masses by $p',q'$, zero if absent. Reusing $h$ for a scalar, the simultaneous mass with at least one selected coordinate is
+\begin{equation}
+ h=pq+p'q+pq',\qquad C\le h\le\min(1,C+J).
+\end{equation}
+Projecting Eq.~\eqref{eq:mom} on the unit vector parallel to $x_0$ gives $(p+p')\norm{x_0}^2\le1$ since $K\succeq\Id_2$. Similarly $(q+q')\norm{y_0}^2\le1$. Therefore $h\norm{x_0}^2\norm{y_0}^2\le1$. Expanding $A_0B_0$ and using Eq.~\eqref{eq:uv} gives
+\begin{equation}
+ t\norm{x_0}^2\norm{y_0}^2=A_0B_0-M+2t .
+\end{equation}
+The selected row and column have disjoint failures of $E$ because their intersection passes. Thus
+\begin{align}
+ 1-A_0 B_0 &\le[1-A_0]_++[1-B_0]_+\nonumber\\
+ &\le\epsilon/\min(p,q)\le U_*\epsilon/C .
+\end{align}
+Combining these relations gives
+\begin{equation}
+ 2th\le t+h(\delta-\epsilon)+hU_*\epsilon/C .
+ \label{eq:h}
+\end{equation}
+
+\subsection{Remaining simultaneous mass}
+Partition the remaining simultaneous cells $(x,y)$ according to whether at least one of $(x_0,y),(x,y_0)$ fails $E$ (mass $\pi_{\rm f}$), or both pass (mass $\pi_{\rm p}$). In a column with a failure in row $x_0$, the remaining rows have total marginal mass $1-p$ compared with $p$ for that failure. Applying the same argument on the other axis, and using the disjoint failures, gives
+\begin{equation}
+ \pi_{\rm f}\le (1/\min(p,q)-1)\epsilon
+ \le(U_*/C-1)\epsilon .
+ \label{eq:fail}
+\end{equation}
+
+For the second class, $x$ cannot be $Kx_0$ up to sign. Indeed, that row already has its type $-$ partner $y_0$, so its only other possible partner is $K^{-1}y_0$ of type $+$. At $(x_0,K^{-1}y_0)$ the magnitude of $F$ is $\alpha/\kappa_1-\beta/\kappa_2$, positive as $\alpha>\beta$ and $\kappa_2>\kappa_1$. It is less than 1, since
+\begin{align}
+ &\alpha(1-1/\kappa_1)-\beta(1-1/\kappa_2)\nonumber\\
+ &\qquad=\frac{2RS}{R-S}\left(\frac{1-S}{1+S}-\frac{1-R}{1+R}\right)>0.
+\end{align}
+Likewise $y$ cannot be $Ky_0$ up to sign.
+
+Equation~\eqref{eq:cross} implies $A(x)B_0\ge L^2$ or $A_0 B(y)\ge L^2$. We have $A_0,B_0\le1+\delta/c$ by Eqs.~\eqref{eq:cost} and \eqref{eq:U}. Thus at least one of $A(x)-1,B(y)-1$ is at least $sg=L^2/(1+\delta/c)-1$, with
+\begin{equation}
+ g=\frac{2(2-sw)+s(2-sw)^2-Rsz/c}{1+tz/c}.
+\end{equation}
+Appendix~\ref{app:cert} certifies $g>0$. Rows with $A(x)-1\ge sg$ have total probability at most $\delta/(sg)$. Their available columns have mass at most $1-q-q'$. Using independence in both directions,
+\begin{align}
+ \pi_{\rm p}
+ &\le(2-p-p'-q-q')\frac{\delta}{sg}\nonumber\\
+ &\le 2(1-\sqrt h)\frac{\delta}{sg},
+ \label{eq:pass}
+\end{align}
+where $h\le(p+p')(q+q')$.
+
+\subsection{Contradiction}
+Define $W=1-4Rs/[(1+c)g]$, nonnegative by Appendix~\ref{app:cert}. Substituting Eqs.~\eqref{eq:h}, \eqref{eq:fail}, and \eqref{eq:pass} into $\pi=h+\pi_{\rm f}+\pi_{\rm p}$ and using $\sqrt h\ge c$ yields
+\begin{align}
+ 2(\rho-\pi)&\ge zW(1-h)\nonumber\\
+ &\quad+e\left[1+h-(h+2t)U_*/C\right].
+ \label{eq:last}
+\end{align}
+Since $U_*\ge C$, the right side is nonincreasing in $h$. Substitute $h=\min(1,C+J)$ for a lower bound.
+
+For $C\ge1-J$, it suffices that $(1+2t)U_*\le 2(1-J)$. This follows from $U_*\le1$, Eq.~\eqref{eq:J}, and $2t\le s$. For the latter use $t\le s^2$ when $s\le1/2$, and Eq.~\eqref{eq:t} otherwise.
+
+For $c\le C\le1-J$, substitute $h=C+J$. The only nonlinear term in $C$ is $-e U_*(J+2t)/C$, so the function is concave and a lower bound follows from its endpoints. The upper endpoint was just treated. At $C=c$ the remaining inequality is
+\begin{align}
+ 0&\le zW(1-c-J)\nonumber\\
+  &\quad+e\left[1+c+J-(c+J+2t)U_*/c\right].
+ \label{eq:end}
+\end{align}
+Appendix~\ref{app:cert} verifies this under $U_*\ge c$. Hence $\pi\le\rho$, contradicting Eq.~\eqref{eq:contradict}.
+
+\section{Attainment and limits}
+Use the first pair in $\ket{\Phi^+}$ and route the second pair directly to separate detectors. In each group use $U=V=W_4\oplus\Id_2$ in input order $T,A,B$, where
+\begin{equation}
+ W_4=\frac12\begin{pmatrix}
+ 1&1&1&1\\1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1
+ \end{pmatrix}.
+\end{equation}
+This realizes the first Grice stage~\cite{Grice} with a spectator pair. Ignore the two spectator photons in decoding. Exchanging inputs 1 and 2, and simultaneously 3 and 4, in each active group maps the two $\Psi$ branches into each other and leaves the first pair invariant. In $W_4$ this changes the signs of output rows 2 and 4. The parity of photons in these rows across the two groups therefore resolves $\Psi^\pm$. For $\Phi$ only the sector of two active $H$ photons contributes. Exchanging the signal and auxiliary pairs in both groups interchanges its two branches. This changes the signs of rows 3 and 4, so their total parity resolves $\Phi^\pm$ in that sector. Its probability is $1/2$. The four success probabilities are $1/2,1/2,1,1$, establishing sharpness. The accompanying script also checks these values by direct Fock expansion.
+
+The theorem allows the two sources to be internally entangled and independently biased. It does not describe two emissions into the same modes, an arbitrary four-photon ancilla, or unrestricted rail mixing. Even among group-preserving networks, unrelated analyzers need not induce a common reference distribution for the two sectors. For identical complex analyzers with general complex effective ratios, the second cancellation condition need not take the form in Eq.~\eqref{eq:events}. These cases remain outside the result.
+
+\begin{acknowledgments}
+OpenAI Codex assisted with mathematical development, manuscript preparation, and verification code. This work is a theoretical preprint.
+\end{acknowledgments}
+
+\appendix
+\section{Exact scalar certificate}\label{app:cert}
+The file \texttt{verify.py} uses Python's standard-library rational arithmetic. It proves Eq.~\eqref{eq:b0}, positivity of $g$, nonnegativity of $W$, and Eq.~\eqref{eq:end} by enclosing functions over boxes. No optical matrix is sampled in this step.
+
+Let $\lambda=e+z$, $\eta=z/\lambda$, $e=\lambda(1-\eta)$, $z=\lambda\eta$. When $\lambda=0$ any $\eta$ is valid. Start with the closed box
+\begin{equation}
+ (s,\lambda,\eta)\in[0,7/10]\times[0,1]^2 .
+\end{equation}
+Write $d=z-e=\lambda(2\eta-1)$. Equation~\eqref{eq:contradict} gives
+\begin{equation}
+ R=\frac{1-S}{1-Sd},\qquad w=\frac{1-d}{2-S(1+d)} .
+\end{equation}
+Restrict to $S<R$, $t\le237/1000$ by Eq.~\eqref{eq:t}. The additional restriction $U_*\ge c$ is used only after Eq.~\eqref{eq:b0} has been checked, avoiding circularity.
+
+Bounds for $d$ follow from the box corners. The quantity $R$ decreases weakly with $S$ and increases weakly with $d$, while $w$ has the opposite monotonicities. Denote upper endpoints by overbars and lower endpoints by underbars. Bound $t$ by $\min(237/1000,\co R\,\co S)$ and set
+\begin{align}
+ \co j&=\frac{\co R}{2/(1-\underline{s})-\co w},&
+ \co J&=\min(\co j\,\co z,(1-\underline{s})/2).
+\end{align}
+Use the identity $b_0=1/2+\lambda[1/2-t(1-\eta)-j\eta]$. A lower bound uses $\co t,\co j$ and minimizes the bracket at the two endpoints of $\eta$, then the product at the two endpoints of $\lambda$. The upper bound for $D_0$ follows by upper bounds on its positive numerators and a lower bound on $2-sw$. Once $\underline b_0>c$, Eq.~\eqref{eq:b0} follows by testing its left side at $\underline b_0$ and its right side at $\underline b_0,\co D_0$.
+
+With $B_*=2-\co s\,\co w$, use
+\begin{equation}
+ \underline g=
+ \frac{2B_*+\underline s B_*^2-\co R\,\co s\,\co z/c}
+ {1+\co t\,\co z/c}.
+\end{equation}
+When positive, this gives $\underline W=1-4\co R\,\co s/[(1+c)\underline g]$. For the last test use $\co U_*=\min(1,\co R+\co t\,\co e,1-\underline S+\co t\,\co z)$. In Eq.~\eqref{eq:end} the coefficient of $e$ decreases weakly with $J$ for $U_*\ge c$, and decreases with $U_*$. The coefficient of $z$ is bounded below by $\underline W(1-c-\co J)$ since $\co J\le1/2$. Substituting these bounds leaves $\lambda$ times an affine function of $\eta$. It suffices to test both endpoints.
+
+A box unresolved by these tests is bisected at its exact midpoint, cycling through the three axes. Both children contain the midpoint. The run has 5115 proven boxes, 19 excluded boxes and maximum depth 19. A depth guard raises an error on an unresolved branch. Running \texttt{python verify.py} also tests the optical example by expanding the four active photons with integer coefficients, then multiplying each squared coefficient by $\prod_i n_i!/32^2$ for the normalized output probability.
+
+\begin{thebibliography}{3}
+\bibitem{Grice} W. P. Grice, Arbitrarily complete Bell-state measurement using only linear optical elements, \href{https://doi.org/10.1103/PhysRevA.84.042331}{Phys. Rev. A \textbf{84}, 042331 (2011)}.
+\bibitem{OG} A. Olivo and F. Grosshans, Ancilla-assisted linear optical Bell measurements and their optimality, \href{https://doi.org/10.1103/PhysRevA.98.042323}{Phys. Rev. A \textbf{98}, 042323 (2018)}, see Eqs.~(2) and (17).
+\bibitem{Fan} J. Fan, Optimal Linear-Optical Bell Measurements at Every Even Photon Number, \href{https://doi.org/10.5281/zenodo.25481703}{Zenodo preprint (2026), doi:10.5281/zenodo.25481703}, Theorem 4.
+\end{thebibliography}
+\end{document}
